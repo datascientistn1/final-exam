@@ -322,23 +322,115 @@
     }
 
     .subject-btns {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1.1fr;
+      gap: 6px;
     }
 
     .chip-btn {
-      flex: 1;
-      padding: 8px 10px;
+      padding: 8px 6px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip-btn.study-btn {
+      background: var(--soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .chip-btn:active { transform: scale(0.97); }
+
+    /* Study / Memorize View */
+    .study-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 4px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .study-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .study-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .study-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .study-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hint);
+    }
+
+    .study-q {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .study-ans {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      line-height: 1.4;
+      word-break: break-word;
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .study-ans.masked {
+      background: var(--bg);
+      color: var(--hint);
+      border: 1px dashed var(--border);
+      text-align: center;
+    }
 
     /* Mistakes & History */
     .row-card {
@@ -834,6 +926,15 @@
         </div>
       </div>
 
+      <!-- Quick Study Bank Card -->
+      <div id="study-home-card" class="card row-card">
+        <div>
+          <div style="font-weight:700;font-size:15px;">📖 Savol-javoblarni yodlash</div>
+          <div style="font-size:13px;color:var(--hint);">3 ta fan bo'yicha barcha 517 ta savol va faqat to'g'ri javoblar</div>
+        </div>
+        <span class="badge-pill badge-ok">Ko'rish →</span>
+      </div>
+
       <!-- Mistakes Bank -->
       <div id="mistakes-card" class="card row-card hidden">
         <div>
@@ -844,7 +945,7 @@
       </div>
 
       <!-- Per-Subject Practice -->
-      <div class="section-title">Fanlar bo'yicha alohida mashq</div>
+      <div class="section-title">Fanlar bo'yicha yodlash va to'liq test</div>
       <div class="subject-list" id="subject-list"></div>
 
       <!-- Recent History -->
@@ -855,6 +956,31 @@
         </div>
         <div class="card" id="history-list"></div>
       </div>
+    </div>
+
+    <!-- STUDY / MEMORIZE VIEW (3 subjects: question + only correct answer) -->
+    <div id="view-study" class="view hidden" style="gap:10px;">
+      <div class="study-sticky">
+        <div class="exam-bar">
+          <button class="icon-btn" id="btn-study-back" title="Bosh sahifaga">←</button>
+          <div class="q-counter" id="study-header-title">Savol-javob (Yodlash)</div>
+          <button class="btn btn-primary btn-sm" id="btn-study-start-all">📝 Test</button>
+        </div>
+
+        <div class="seg three" id="study-tabs"></div>
+
+        <div class="study-search-row">
+          <input type="search" class="search-input" id="study-search" placeholder="🔍 Savol yoki javobdan qidirish..." />
+          <button class="btn btn-secondary btn-sm" id="btn-toggle-hide" style="height:40px;white-space:nowrap;">🙈 Yashirish</button>
+        </div>
+
+        <div class="study-toolbar">
+          <span id="study-count-info">0 ta savol</span>
+          <span style="font-size:12px;">Faqat to'g'ri javoblar</span>
+        </div>
+      </div>
+
+      <div id="study-list" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
 
     <!-- EXAM VIEW -->
@@ -986,6 +1112,9 @@
     let timerInterval = null;
     let currentView = "home";
     let reviewFilter = "wrong";
+    let studySubjectId = EXAM_DATA.subjects[0] ? EXAM_DATA.subjects[0].id : "";
+    let studyHideAnswers = false;
+    let studySearchQuery = "";
 
     const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
@@ -1208,6 +1337,7 @@
     function switchView(view) {
       currentView = view;
       document.getElementById("view-home").classList.toggle("hidden", view !== "home");
+      document.getElementById("view-study").classList.toggle("hidden", view !== "study");
       document.getElementById("view-exam").classList.toggle("hidden", view !== "exam");
       document.getElementById("view-result").classList.toggle("hidden", view !== "result");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1235,9 +1365,7 @@
 
     if (tg && tg.BackButton) {
       tg.BackButton.onClick(() => {
-        if (currentView === "exam") {
-          switchView("home");
-        } else if (currentView === "result") {
+        if (currentView === "exam" || currentView === "result" || currentView === "study") {
           switchView("home");
         }
       });
@@ -1304,6 +1432,7 @@
             <span class="subject-count">${sub.count} ta savol</span>
           </div>
           <div class="subject-btns">
+            <button class="chip-btn study-btn" data-study="${sub.id}">📖 Yodlash</button>
             <button class="chip-btn" data-sub="${sub.id}" data-cnt="20">20 ta</button>
             <button class="chip-btn" data-sub="${sub.id}" data-cnt="50">50 ta</button>
             <button class="chip-btn" data-sub="${sub.id}" data-cnt="0">Barchasi</button>
@@ -1312,9 +1441,15 @@
         listEl.appendChild(card);
       });
 
-      listEl.querySelectorAll(".chip-btn").forEach((btn) => {
+      listEl.querySelectorAll(".chip-btn[data-sub]").forEach((btn) => {
         btn.addEventListener("click", () => {
           startSubjectPractice(btn.dataset.sub, Number(btn.dataset.cnt));
+        });
+      });
+
+      listEl.querySelectorAll(".chip-btn[data-study]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openStudyView(btn.dataset.study);
         });
       });
 
@@ -1342,6 +1477,96 @@
       } else {
         histSec.classList.add("hidden");
       }
+    }
+
+    // --- Study / Memorize View ---
+    function openStudyView(subId) {
+      if (subId && subjectMap[subId]) studySubjectId = subId;
+      studySearchQuery = "";
+      document.getElementById("study-search").value = "";
+      switchView("study");
+      renderStudyView();
+      haptic("tap");
+    }
+
+    function renderStudyView() {
+      const tabsEl = document.getElementById("study-tabs");
+      tabsEl.style.gridTemplateColumns = `repeat(${EXAM_DATA.subjects.length}, 1fr)`;
+      tabsEl.innerHTML = "";
+      EXAM_DATA.subjects.forEach((sub) => {
+        const btn = document.createElement("button");
+        btn.className = "seg-btn" + (sub.id === studySubjectId ? " active" : "");
+        btn.textContent = `${sub.short} (${sub.count})`;
+        btn.addEventListener("click", () => {
+          studySubjectId = sub.id;
+          renderStudyView();
+          window.scrollTo({ top: 0, behavior: "instant" });
+          haptic("tap");
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const sub = subjectMap[studySubjectId];
+      document.getElementById("study-header-title").textContent = sub ? sub.name : "Yodlash";
+      document.getElementById("btn-study-start-all").textContent = `📝 Barchasi (${sub ? sub.count : 0})`;
+
+      const toggleBtn = document.getElementById("btn-toggle-hide");
+      toggleBtn.textContent = studyHideAnswers ? "👁 Ko'rsatish" : "🙈 Yashirish";
+
+      const allSubQs = EXAM_DATA.questions.filter((q) => q.s === studySubjectId);
+      const qLower = studySearchQuery.trim().toLowerCase();
+      const filtered = qLower
+        ? allSubQs.filter((q) => q.q.toLowerCase().includes(qLower) || q.o[0].toLowerCase().includes(qLower))
+        : allSubQs;
+
+      document.getElementById("study-count-info").textContent = qLower
+        ? `Topildi: ${filtered.length} / ${allSubQs.length} ta`
+        : `Jami: ${allSubQs.length} ta savol`;
+
+      const listEl = document.getElementById("study-list");
+      listEl.innerHTML = "";
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--hint);">Hech narsa topilmadi</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filtered.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card study-card";
+
+        const numEl = document.createElement("div");
+        numEl.className = "study-num";
+        numEl.style.color = sub ? sub.color : "var(--accent)";
+        numEl.textContent = `${q.n || idx + 1}-savol`;
+
+        const qEl = document.createElement("div");
+        qEl.className = "study-q";
+        qEl.textContent = q.q;
+
+        const ansEl = document.createElement("div");
+        ansEl.className = "study-ans" + (studyHideAnswers ? " masked" : "");
+        const realText = `✓ ${q.o[0]}`;
+        ansEl.textContent = studyHideAnswers ? "👁 Javobni ko'rish uchun bosing" : realText;
+        ansEl.addEventListener("click", () => {
+          if (ansEl.classList.contains("masked")) {
+            ansEl.classList.remove("masked");
+            ansEl.textContent = realText;
+            haptic("tap");
+          } else if (studyHideAnswers) {
+            ansEl.classList.add("masked");
+            ansEl.textContent = "👁 Javobni ko'rish uchun bosing";
+          }
+        });
+
+        card.appendChild(numEl);
+        card.appendChild(qEl);
+        card.appendChild(ansEl);
+        frag.appendChild(card);
+      });
+
+      listEl.appendChild(frag);
     }
 
     // --- Render Question ---
@@ -1674,6 +1899,20 @@
     });
 
     document.getElementById("mistakes-card").addEventListener("click", () => startMistakesPractice());
+    document.getElementById("study-home-card").addEventListener("click", () => openStudyView(studySubjectId));
+    document.getElementById("btn-study-back").addEventListener("click", () => switchView("home"));
+    document.getElementById("btn-study-start-all").addEventListener("click", () => {
+      if (studySubjectId) startSubjectPractice(studySubjectId, 0);
+    });
+    document.getElementById("btn-toggle-hide").addEventListener("click", () => {
+      studyHideAnswers = !studyHideAnswers;
+      renderStudyView();
+      haptic("tap");
+    });
+    document.getElementById("study-search").addEventListener("input", (e) => {
+      studySearchQuery = e.target.value;
+      renderStudyView();
+    });
 
     document.querySelectorAll("#mode-seg .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
