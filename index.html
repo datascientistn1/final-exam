@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Final Exam — Psixologiya Test</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-secondary-bg-color, #f3f5f8);
+      --surface: var(--tg-theme-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #111827);
+      --hint: var(--tg-theme-hint-color, #6b7280);
+      --accent: var(--tg-theme-button-color, #2481cc);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(128, 128, 128, 0.16);
+      --soft: rgba(36, 129, 204, 0.1);
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.12);
+      --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1419;
+      --surface: #1a212a;
+      --text: #f3f4f6;
+      --hint: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --soft: rgba(56, 152, 236, 0.16);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --text: #111827;
+      --hint: #6b7280;
+    }
+
+    .view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Cards & Surface */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Hero Final Exam Card */
+    .hero-card {
+      background: linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      opacity: 0.92;
+      margin: 0 0 16px;
+    }
+
+    .hero-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 13px;
+      border: none;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease;
+    }
+
+    .hero-btn:active { transform: scale(0.98); }
+
+    /* Resume Banner */
+    .resume-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1.5px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .resume-info strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .resume-info span {
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Controls */
+    .settings-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .setting-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--hint);
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--hint);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--hint);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 4px 2px -4px;
+    }
+
+    /* Subject Cards */
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .subject-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .subject-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subject-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .subject-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .subject-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hint);
+      background: var(--bg);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .subject-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:active { transform: scale(0.97); }
+
+    /* Mistakes & History */
+    .row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .row-card:active { transform: scale(0.99); }
+
+    .badge-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .history-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .history-item:first-child { padding-top: 0; }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-title { font-size: 14px; font-weight: 600; }
+    .history-date { font-size: 12px; color: var(--hint); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--err-bg); color: var(--err); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    /* Exam View */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 4px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exam-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .q-counter {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .timer-pill {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-pill.low {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: var(--err);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .subject-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .opt-btn:active { transform: scale(0.99); }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #ffffff;
+      border-color: var(--ok);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--err);
+      color: #ffffff;
+      border-color: var(--err);
+    }
+
+    .exam-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .finish-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--hint);
+      padding: 0 2px;
+    }
+
+    /* Question Map Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 8px;
+    }
+
+    .q-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-cell.answered {
+      background: var(--soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-cell.practice-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .q-cell.practice-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .q-cell.current {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Results Screen */
+    .score-hero {
+      text-align: center;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 8px solid var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .score-ring.pass { border-color: var(--ok); }
+    .score-ring.mid { border-color: var(--warn); }
+    .score-ring.fail { border-color: var(--err); }
+
+    .score-pct {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-frac {
+      font-size: 13px;
+      color: var(--hint);
+      font-weight: 600;
+    }
+
+    .grade-label {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .score-meta {
+      font-size: 13px;
+      color: var(--hint);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .breakdown-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .breakdown-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .review-q {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: pre-line;
+    }
+
+    .review-ans {
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .review-ans.ok { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+    .review-ans.err { background: var(--err-bg); color: var(--err); }
+    .review-ans.skip { background: var(--warn-bg); color: var(--warn); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-title" id="greeting-title">Final Exam Tayyorgarlik</div>
+          <div class="brand-sub" id="bank-summary">3 ta fan • Yuklanmoqda...</div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Mavzuni almashtirish" aria-label="Mavzuni almashtirish">🌙</button>
+      </div>
+
+      <!-- Resume card if unfinished session exists -->
+      <div id="resume-box" class="card resume-card hidden">
+        <div class="resume-info">
+          <strong>Yakunlanmagan test bor</strong>
+          <span id="resume-sub">0/50 javob berilgan</span>
+        </div>
+        <div class="resume-actions">
+          <button class="btn btn-primary btn-sm" id="btn-resume">Davom etish</button>
+          <button class="btn btn-danger btn-sm" id="btn-discard" title="Bekor qilish">✕</button>
+        </div>
+      </div>
+
+      <!-- Hero Final Exam CTA -->
+      <div class="card hero-card">
+        <div class="hero-badge" id="hero-quota-badge">⚖️ Teng ulushda: 17 + 17 + 16 = 50 ta</div>
+        <h1 class="hero-title">Haqiqiy Final Exam</h1>
+        <p class="hero-desc">Barcha 3 ta fandan teng foizlarda tasodifiy 50 ta savol va aralashtirilgan variantlar.</p>
+        <button class="hero-btn" id="btn-start-final">
+          <span>🚀</span>
+          <span>50 talik Final Examni boshlash</span>
+        </button>
+      </div>
+
+      <!-- Mode & Timer settings -->
+      <div class="card settings-grid">
+        <div class="setting-row">
+          <div class="setting-label">Ishlash rejimi</div>
+          <div class="seg" id="mode-seg">
+            <button class="seg-btn active" data-mode="exam">📝 Imtihon (oxirida natija)</button>
+            <button class="seg-btn" data-mode="practice">💡 Mashq (darhol javob)</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">Vaqt chegarasi (Final Exam)</div>
+          <div class="seg three" id="timer-seg">
+            <button class="seg-btn active" data-timer="60">⏱ 60 daq</button>
+            <button class="seg-btn" data-timer="45">⏱ 45 daq</button>
+            <button class="seg-btn" data-timer="0">∞ Vaqtsiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mistakes Bank -->
+      <div id="mistakes-card" class="card row-card hidden">
+        <div>
+          <div style="font-weight:700;font-size:15px;">🎯 Xatolar ustida ishlash</div>
+          <div style="font-size:13px;color:var(--hint);">Oldin xato qilgan savollaringizni qayta ishlang</div>
+        </div>
+        <span class="badge-pill badge-err" id="mistakes-count">0 ta</span>
+      </div>
+
+      <!-- Per-Subject Practice -->
+      <div class="section-title">Fanlar bo'yicha alohida mashq</div>
+      <div class="subject-list" id="subject-list"></div>
+
+      <!-- Recent History -->
+      <div id="history-section" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 2px 0;">
+          <div class="section-title" style="margin:0;">So'nggi natijalaringiz</div>
+          <button class="btn btn-secondary btn-sm" id="btn-clear-history" style="padding:4px 10px;font-size:12px;">Tozalash</button>
+        </div>
+        <div class="card" id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- EXAM VIEW -->
+    <div id="view-exam" class="view hidden" style="gap:12px;">
+      <div class="exam-header">
+        <div class="exam-bar">
+          <button class="icon-btn" id="btn-exam-back" title="Bosh sahifaga">←</button>
+          <div class="q-counter" id="exam-counter">1 / 50</div>
+          <div class="timer-pill" id="exam-timer">⏱ 60:00</div>
+          <button class="icon-btn" id="btn-open-map" title="Savollar ro'yxati">☰</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="exam-progress" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subject-tag" id="exam-subject-tag">Fan nomi</div>
+        <div class="question-text" id="exam-question">Savol matni...</div>
+      </div>
+
+      <div class="options-list" id="exam-options"></div>
+
+      <div class="finish-bar">
+        <span id="answered-stat">Javob berildi: 0 / 50</span>
+        <button class="btn btn-danger btn-sm" id="btn-finish-now">Yakunlash ✓</button>
+      </div>
+
+      <div class="exam-footer">
+        <button class="btn btn-secondary" id="btn-prev">← Oldingi</button>
+        <button class="btn btn-primary" id="btn-next">Keyingi →</button>
+      </div>
+    </div>
+
+    <!-- RESULTS VIEW -->
+    <div id="view-result" class="view hidden">
+      <div class="card score-hero">
+        <div class="score-ring" id="res-ring">
+          <div class="score-pct" id="res-pct">0%</div>
+          <div class="score-frac" id="res-frac">0 / 50</div>
+        </div>
+        <div class="grade-label" id="res-grade">Natija</div>
+        <div class="score-meta" id="res-meta">Sarflangan vaqt: 00:00</div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:15px;margin-bottom:12px;">Fanlar kesimida natija</div>
+        <div class="breakdown-list" id="res-breakdown"></div>
+      </div>
+
+      <div class="action-stack">
+        <button class="btn btn-primary" id="btn-retry-new">🔄 Yangi test</button>
+        <button class="btn btn-secondary" id="btn-share-res">📋 Nusxalash</button>
+        <button class="btn btn-danger hidden" id="btn-retry-wrong" style="grid-column:1 / -1;">❌ Faqat xatolarni qayta ishlash</button>
+        <button class="btn btn-secondary" id="btn-go-home" style="grid-column:1 / -1;">🏠 Bosh sahifaga qaytish</button>
+      </div>
+
+      <div class="seg three" id="review-filter">
+        <button class="seg-btn active" data-filter="wrong">Xatolar</button>
+        <button class="seg-btn" data-filter="correct">To'g'ri</button>
+        <button class="seg-btn" data-filter="all">Barchasi</button>
+      </div>
+
+      <div id="review-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION MAP MODAL -->
+  <div id="map-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:16px;">Savollar xaritasi</strong>
+        <button class="icon-btn" id="btn-close-map">✕</button>
+      </div>
+      <div style="font-size:13px;color:var(--hint);" id="map-summary"></div>
+      <div class="q-grid" id="map-grid"></div>
+      <button class="btn btn-primary btn-full" id="btn-map-finish">Imtihonni yakunlash ✓</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- CONFIRM MODAL (safe across iOS/Android Telegram WebViews) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" style="align-items:center;">
+    <div class="modal-sheet" style="max-width:380px;">
+      <strong style="font-size:16px;" id="confirm-title">Tasdiqlash</strong>
+      <div style="font-size:14px;color:var(--hint);" id="confirm-msg"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+        <button class="btn btn-secondary" id="confirm-no">Bekor qilish</button>
+        <button class="btn btn-primary" id="confirm-yes">Ha, davom etish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_DATA = {"examSize":50,"subjects":[{"id":"sotsial","name":"Sotsial psixologiya","short":"Sotsial","color":"#2563eb","count":150},{"id":"taraqqiyot","name":"Taraqqiyot psixologiyasi","short":"Taraqqiyot","color":"#7c3aed","count":150},{"id":"umumiy","name":"Umumiy psixologiya","short":"Umumiy","color":"#0d9488","count":217}],"questions":[{"id":"sotsial_1","s":"sotsial","n":1,"q":"Ijtimoiy psixologiyaning uch asosiy nazariy manbayito`g`ri ko`rsatilgan variantni belgilang","o":["xalqlar psixologiyasi nazaryasi, omma psixologiyasi nazariyasi,ijtimoiy xulq-atvor instinktlari nazariyasi","xalqlar psixologiyasi nazaryasi, ijtimoiy rol nazariyasi,ijtimoiy xulq-atvor instinktlari nazariyasi","xalqlar psixologiyasi nazaryasi, omma psixologiyasi nazariyasi,ijtimoiy rol naariyasi","ijtimoiy rol nazariyasi,omma psixologiyasi nazariyasi,ijtimoiy xulq-atvor instinktlari nazariyasi"]},{"id":"sotsial_2","s":"sotsial","n":2,"q":"Sotsial psixologiyaning fan sifatida nechanchi yilda rasman e`tirof etildi","o":["1908yil","1907yil","1906yil","1909yil"]},{"id":"sotsial_3","s":"sotsial","n":3,"q":"1908 yilda chop ettirilgan ”Ijtimoiy psixologiya” kitobining muallifi kim","o":["E.Ross","V.Makdugall","G.M. Andreyeva","G. Lebon"]},{"id":"sotsial_4","s":"sotsial","n":4,"q":"V.Makdugallning 1908 yilda chop ettiilgan asarini belgilang","o":["”Ijtimoiy psixologiyaga kirish”","”Ijtimoiy psixologiya”","”Omma psixologiyasi”","”IJtimoiy psixologiya bo`yicha tadqiqotlar”"]},{"id":"sotsial_5","s":"sotsial","n":5,"q":"”Ijtimoiy psixologiya sohasida ishlayotgan mutaxassisning aslida kim ekanligi- psixologmi, faylasufmi yoki sotsiologmi- uning ushbu fan predmetiga yondashuvida o`z aksini topadi” yuqoridagi fikr muallifini begilang","o":["G.M. Andreyeva","V.Makdugall","E.Ross","G. Lebon"]},{"id":"sotsial_6","s":"sotsial","n":6,"q":"Ijtimoiy psixologiyaga to`g`ri ta`rif berilgan qatorni toping","o":["odamlarning jamiyatdagi birgalikdagi ish faoliyatlari natijasida ularda hosil bo`ladigan tasavvurlar, fikrlar , e`tiqodlar, hissiy kechinmalar va xulq-atvorlarni o`rganadi","Turli millatlararo munosabatlar natijasida ularda hosil bo`ladigan tasavvurlar, fikrlar , e`tiqodlar, hissiy kechinmalar va xulq-atvorlarni o`rganadi","Rivojlangan davlatlar hamjamiyatlari munosabatlari natijasida ularda hosil bo`ladigan tasavvurlar, fikrlar , e`tiqodlar, hissiy kechinmalar va xulq-atvorlarni o`rganadi","Odamlarning jamiyatdagi birgalikdagi ish faoliyatlari natijasida ularda hosil bo`ladigan o`zaro turli psixik hodisa hamda xulq-atvorni o`rganadi"]},{"id":"sotsial_7","s":"sotsial","n":7,"q":"Fransuz olimi Serj Moskovisining ijtimoiy psixologiya fanining vazifasi to`g`risidagi fikri keltirilgan qatorni toping","o":["”Ijtimoiy psixologiya vazifalarini bevosita jamiyat belgilaydi”","”Ijtimoiy psixologiyaning vazifasi bu shaxslararo konfliktlarni bartaraf etmoqdir”","”Sotsial psixologiyaning vazifasi jamiyat bilan bog`liq bo`lgan barcha muammolarni hal etishdir”","” sotsial psixologiyaning vazifasi-barkamol avlod tarbiyasini ta`minlovchi barcha ma`naviy, ruhiy va insoniy munosabatlarni tahlil etisg’"]},{"id":"sotsial_8","s":"sotsial","n":8,"q":"G.M. Andreyeva ijtimoiy psixologiyaning mavzu baxsi haqidagi hozirgi zamon qarashlarni umumlastirgan holda nechta yondashuvga ajratadi","o":["3","4","2","5"]},{"id":"sotsial_9","s":"sotsial","n":9,"q":"Ijtimoiy psixologiya rivoji natijasida yuzaga kelgn alohida yo`nalishlarni ko`rsating.","o":["Boshqaruv psixologiyasi, sanoat va ishlab chiqarish psixologiyasi","yosh davrlari psixologiyasi, yuridik psixologiya","yuridik psixologiya, harbiy psixologiya","harbiy psixologiya, Boshqaruv psixologiyasi"]},{"id":"sotsial_10","s":"sotsial","n":10,"q":"Amerikalik psixologlar metodologiya deganda…","o":["tadqiqofd davomida ishlatildigan barcha tadqiqot uslublari va texnik jarayonni nazarda tutushadi","konkret metolar yigindisi","eksperemental metodlar jamlanmasi","tadqiqofd davomida ishlatildigan barcha diadnostik uslublari va texnik jarayonni nazarda tutushadi"]},{"id":"sotsial_11","s":"sotsial","n":11,"q":"Metodologik muammolar qatori togri keltirilgan joyni ko`rsating","o":["emperik ma`lumotlar muammosi, qonuniyatlar yaratish va ilmiy taxminlar qilish muammosi ,ma`lumotlarning sifatlilik muammosi","emperik ma`lumotlar muammosi, qonuniyatlar yaratish va ilmiy taxminlar qilish muammosi, ma`lumotlarning ishonchlilik muammosi","ma`lumotlarning ishonchlilik muammosi,qonuniyatlar yaratish va ilmiy taxminlar qilish muammosi ,ma`lumotlarning sifatlilik muammosi","emperik ma`lumotlar muammosi, ma`lumotlarning ishonchlilik muammosi, ma`lumotlarning sifatlilik muammosi"]},{"id":"sotsial_12","s":"sotsial","n":12,"q":"Shaxs dunyo qarasgini o`zgartiruvchi omillar nechta","o":["4","3","2","5"]},{"id":"sotsial_13","s":"sotsial","n":13,"q":"Shaxs dunyoqarashini va e`tiqodini o`zgartiruvchi omillar qaysilar","o":["ma`naviyat va ma`rifat, mafkura , oila, ijtimoiy ustanovka","qadriyat, mafkura , oila, ijtimoiy ustanovka","ma`naviyat va ma`rifat, mafkura , oila, do`stlar","ma`naviyat va ma`rifat, ta`lim , oila, ijtimoiy ustanovka"]},{"id":"sotsial_14","s":"sotsial","n":14,"q":"Ijtimoiy psixologiya ...","o":["Jamiyatda odamlarning hamkorlik faoliyati jarayonida xosil bo‘ladigan fikrlar, g‘oyalar, tasavvurlar, xis – tuyg‘ular turli xulq – atvor shakllarini ko‘rsatib beruvchi fan","Psixik protsesslar va shaxsning psixologik xususiyatlarini o‘rganadigan fan","Oilaviy munosabatlarni o‘rganadigan fan","Tadbirkorlikni o‘rganadigan fan"]},{"id":"sotsial_15","s":"sotsial","n":15,"q":"Metodologiya bu...","o":["Fanlar uchun yo‘nalish beradigan ilmiy bilish xisoblanib, u fanda tadbiq etiladigan tadqiqod usullarining majmui xisoblanadi","Aniq ishlab chiqarilgan reja asosida izlanuvchini ob’ektni ichidan yoki tashqarisidan o‘rganish","fanning bilish ob’ektlarini o‘rganish uchun qo‘llaniladigan usul xisoblanib, u fanni o‘rganish uchun olib boriladigan taxlil ishlarida qo‘llaniladi","Qisqa sinov usuli bo‘lib, uning yordamida biron bir ijtimoiy psixologik xodisa o‘rganiladi"]},{"id":"sotsial_16","s":"sotsial","n":16,"q":"Rossiyada ijtimoiy psixolgiyaning asoschisi deb ... ko‘rsatish mumkin.","o":["V.M. Bexterev","V. Petrovskiy","G.M. Andreeva","V. Vundt"]},{"id":"sotsial_17","s":"sotsial","n":17,"q":"K. Levin nazariyasi asosida paydo bo‘lgan psixologik yo‘nalish...","o":["Kognitivizm","Bixeviorizm","Psixoanaliz","Interaksionizm"]},{"id":"sotsial_18","s":"sotsial","n":18,"q":"Qaysi asarlarda ijtimoiy psixologiya tan olingan va uning predmetiga ta’rif berilgan.","o":["V.Makdugall “Ijtimoiy psixologiyaga kirish” E.Ross “Ijtimoiy psixologiya”","E.Ross “Ijtimoiy psixologiya” , Dj. Bolduin “Ijtimoiy psixologiya bo‘yicha tadqiqodlar”","G.P. Predvechnыy YU.A. SHerkovin “Sotsial psixologiya”","M.Latsarus G. SHteyntal “xalqlar psixologiyasiga kirish so‘zi”"]},{"id":"sotsial_19","s":"sotsial","n":19,"q":"“Biz, shu hayotsiz g`oz ichida tanho tirik mavjudodlar edik. Men o`rgimchak bilan gaplasha boshladim, uning taqdiri uchun qayg`ura boshladim…” deb qaysi olim so`zlaydi","o":["M. Sifr","J.Morena","Makdugal","Ross"]},{"id":"sotsial_20","s":"sotsial","n":20,"q":"Jon Morena qanday metodikani kashf etgan.","o":["Sotsiometriya","Anketa","Kontent analiz","Biografiya"]},{"id":"sotsial_21","s":"sotsial","n":21,"q":". Jon Morena taqiqodlarida Sotsiometriya texnologiyasi orqali nimani aniqlagan","o":["Sorovnoma orqali bir –birini yoqtirgan va bir-birini inkor qiluvchilarni aniqlagan","so`rovnoma asosida o`zaro qarindoshlik aloqalari mavjud bo`lgan odamlarni anilagan","Sorovnoma orqali rahbarlar va ishchilar orasidagi psixologik muhitni aniqlagan","Sotsiometriya yordamida turli jins vakillari o`rtasidagi ijobiy va salbiy ikrlarni tadqiq etgan"]},{"id":"sotsial_22","s":"sotsial","n":22,"q":"Muloqotning dastlabki bosqichini ko`rsating","o":["Odamning o`z- o`zi bilan muloqoti","Boshqalar bilan muloqot","avlodlar o`rtasidagi muloqot","emotsianal muloqot"]},{"id":"sotsial_23","s":"sotsial","n":23,"q":"Muloqotning ikkinchi bosqichi qaysi","o":["Boshqalar bilan muloqot","Odamning o`z- o`zi bilan muloqoti","avlodlar o`rtasidagi muloqot","emotsianal muloqot"]},{"id":"sotsial_24","s":"sotsial","n":24,"q":"Muloqotning uchinchi bosqichi qaysi variantda togri","o":["avlodlar o`rtasidagi muloqot","Odamning o`z- o`zi bilan muloqoti","Boshqalar bilan muloqot","emotsianal muloqot"]},{"id":"sotsial_25","s":"sotsial","n":25,"q":"A.N Leontev o`zining “Psixika taraqqiyotidan ocherklar” kitobida muloqotning qaysi bosqichining ahamiyati haqida o`z fikrlarini keltirib o`tgan","o":["avlodlar o`rtasidagi muloqot","Odamning o`z- o`zi bilan muloqoti","Boshqalar bilan muloqot","emotsianal muloqot"]},{"id":"sotsial_26","s":"sotsial","n":26,"q":"Rasmiy muoqotga ta`rif bering.","o":["odamlarning jamiyatda bajaradigan vazifalaridan va xulq- atvor normalaridan kelib chiqqn holdagi muloqot turi","odamlar oilasi va do`stlar davrasida qo`llanuchi , insonlar hayotida ko`proq vaqtini oladigan muloqot shakli","Davlat rahbarlari, mansabdorlar, harbiy soha vakillari, ilm fan namoyondalari qo`llaydigan uslub","Muloqotning eng keng miqyosda tarqalgan va qulay shakli"]},{"id":"sotsial_27","s":"sotsial","n":27,"q":"Norasmiy muloqotga ta`rif bering","o":["odamlar oilasi va do`stlar davrasida qo`llanuchi , insonlar hayotida ko`proq vatini oladigan muloqot shakli","odamlarning jamiyatda bajaradigan vazifalaridan va xulq- atvor normalaridan kelib chiqqn holdagi muloqot turi","Davlat rahbarlari, mansabdorlar, harbiy soha vakillari, ilm fan namoyondalari qo`llaydigan uslub","Muloqotda juda kam qollanuvchi ommalashmagan muloqotning turi"]},{"id":"sotsial_28","s":"sotsial","n":28,"q":"Muloqotning shakli va ko`rinishiga ko`ra turlari qaysilar","o":["Norasmiy va Rasmiy muloqot","guruhiy va individual muloqot","verbal va noverbal muloqot","shaxslararo va predmetli muloqot"]},{"id":"sotsial_29","s":"sotsial","n":29,"q":"Muoqot mavzuyi va yo`nalishiga ko`ra turlari qaysilar","o":["ijtimoiy yo`naltrilgan , guruhdagi premetga yo`naltrilgan, shahsiy muloqot","shaxslararo va predmetli muloqot","verbal va noverbal muloqot","Norasmiy va Rasmiy muloqot"]},{"id":"sotsial_30","s":"sotsial","n":30,"q":"G.M Andreyev abo`yicha muloqotning paixologik tuzilishi qanday","o":["kommunikativ, interaktiv, perseptiv","kommunikativ, interaktiv, kognitiv","apperseptiv, interaktiv, perseptiv","kommunikativ, , kognitiv , perseptiv"]},{"id":"sotsial_31","s":"sotsial","n":31,"q":"Muloqotning kommunikativ tomoni deganda nimani tushinasiz","o":["Muloqotga kirishuvchilar o`rtasidagi ma`lumotlar almashinuvi jarayoni","Muloqotga kirishuvchi tomonlarning xulq-atvorlariga ta`sir jarayoni","Muloqotga kirishuvchilar nafaqat ma`lumot almahishadi va bir biriga tasir o`tqaadilar balki bir birlarini tushinishga va idrok qilishga urinishadi","Muloqot davomida konfliktlarni hal qilishga ma`lumot almashinishga hamda suhbatdoshni idrok qilish jarayoni"]},{"id":"sotsial_32","s":"sotsial","n":32,"q":"Muloqotning interaktiv tomoni deganda nimani tushinasiz","o":["Muloqotga kirishuvchi tomonlarning xulq-atvorlariga ta`sir jarayoni","Muloqotga kirishuvchilar o`rtasidagi ma`lumotlar almashinuvi jarayoni","Muloqotga kirishuvchilar nafaqat ma`lumot almahishadi va bir biriga tasir o`tqaadilar balki bir birlarini tushinishga va idrok qilishga urinishadi","Muloqot davomida konfliktlarni hal qilishga ma`lumot almashinishga hamda suhbatdoshni idrok qilish jarayoni"]},{"id":"sotsial_33","s":"sotsial","n":33,"q":"Muloqotning perseptiv tomoni deganda nimani tushinasiz","o":["Muloqotga kirishuvchilar nafaqat ma`lumot almahishadi va bir biriga tasir o`tqaadilar balki bir birlarini tushinishga va idrok qilishga urinishadi","Muloqotga kirishuvchi tomonlarning xulq-atvorlariga ta`sir jarayoni","Muloqot davomida konfliktlarni hal qilishga ma`lumot almashinishga hamda suhbatdoshni idrok qilish jarayoni","Muloqotga kirishuvchilar o`rtasidagi ma`lumotlar almashinuvi jarayoni"]},{"id":"sotsial_34","s":"sotsial","n":34,"q":"Rus psixologi ~F Lomov bo`yicha muloqotning funksiyalari nechta","o":["3","4","2","5"]},{"id":"sotsial_35","s":"sotsial","n":35,"q":"G.M.Andreeva bo`yicha muloqotning funksiyalari nechta","o":["3","4","2","5"]},{"id":"sotsial_36","s":"sotsial","n":36,"q":"Ijtimoiy persepsiyada boshqa odam obrazini paydo bo`lishida eng ko`p informatsiya beradigan obyekt","o":["Uning yuzi","Kiyinishi","Ovozi","Hatti-harakatlari"]},{"id":"sotsial_37","s":"sotsial","n":37,"q":"Monologik nutq nima","o":["bir kishining boshqa kishiga yoki kishilar guruhiga murojaati","Ikki yoki undan ko`p bo`lgan suhbatdoshlarning bir biriga munosabatlari va maqsadlariga bevosita bog`liq bo`lgan nutq","So`zlovchining tinglovchi yoki suhbatdoshga o`ta shaxsiy gaplari majmui","yakka shaxsning ko`pchlikka yuzlana namoyish qilayotgan badiiy chiqishi"]},{"id":"sotsial_38","s":"sotsial","n":38,"q":"Dialogik nutq nima","o":["Ikki yoki undan ko`p bo`lgan suhbatdoshlarning bir biriga munosabatlari va maqsadlariga bevosita bog`liq bo`lgan nutq","bir kishining boshqa kishiga yoki lishilae guruhiga murojaati","So`zlovchining tinglovchi yoki suhbatdoshga o`ta shaxsiy gaplari majmui","yakka shaxsning ko`pchlikka yuzlana namoyish qilayotgan badiiy chiqishi"]},{"id":"sotsial_39","s":"sotsial","n":39,"q":"Odam yuz ifodalari, nigohlarining 2000 ga yqin ko`rinishari borligi haqidagi fikr kimga tegishili","o":["G.M Andreyeva","Tolstoy","Lomov","Ekman"]},{"id":"sotsial_40","s":"sotsial","n":40,"q":"Kim odamlarda 97 xil kulgu turi hamda 85 xil ko‘z qarashlari turi borligini kuzatgan.","o":["Tolstoy","Andreyeva","Ekman","lomov"]},{"id":"sotsial_41","s":"sotsial","n":41,"q":"Nutqning atrofdagi nutq bezovchi, uni kuchaytiruvchi yoki susaytiruvchi omillariga nima deyiladi.","o":["Paralingivistik ta`sir","lingivistik ta`sir","pantomimic ta`sir","mimic ta`sir"]},{"id":"sotsial_42","s":"sotsial","n":42,"q":"Labaratoriya sharoitida bir birini idrok qilish mexanizmlarini aniqlash borasida kuzatishlarni olib brogan olim","o":["A.A. Bodalyov","G.M Andreyeva","B.F Lomov","AN Leontev"]},{"id":"sotsial_43","s":"sotsial","n":43,"q":"Rus psixologi A.A Bodalyov bo`yicha bir birini idrok qilish mexanizmlari nechta","o":["3","2","4","5"]},{"id":"sotsial_44","s":"sotsial","n":44,"q":"Rus psixologi A.A Bodalyov bo`yicha bir birini idrok qilish mexanizmlari qaysilar","o":["ideintifikatsiya, refleksiya, steriotipizatsiya","ideintifikatsiya, refleksiya, realizatsiya","refleksiya, steriotipizatsiya","ideintifikatsiya, realizatsiya ,steriotipizatsiya"]},{"id":"sotsial_45","s":"sotsial","n":45,"q":"U shunday psixologik hodisaki, bunda suhbatdoshlar bir birlarini to`g`riroq idrk qilish uchun o`zlarini bir birlarining o`rnig qo`yib ko`rishga harakat qiladilar","o":["ideintifikatsiya","refleksiya","steriotipizatsiya","realizatsiya"]},{"id":"sotsial_46","s":"sotsial","n":46,"q":"U shunday psixologik hodisaki ,muloqot jarayonida suhbatdoshning pozitsiyasidan, holatidan turib, o`zini tasavvur qilishdir","o":["refleksiya","ideintifikatsiya","realizatsiya","steriotipizatsiya"]},{"id":"sotsial_47","s":"sotsial","n":47,"q":"Streotiplash….. ro`y beradi.","o":["Oldindan paydo bo`ladigan fikr tarzida","Narsalarni umumlashtirish orqali","Har hil mish-mishlar orqali","Instinktiv holatda"]},{"id":"sotsial_48","s":"sotsial","n":48,"q":"\"Ijtimoiy ustanovka o`rgatish yoki ijtimoiy psixologik ta`sir yo`li bilan o`zgarishi mumkin.\"Ushbu fikr qaysi olim tomonidan ilgari surilgan?","o":["K.Xovland","N. Uznadze","G. Ollport","V. A.Yadov"]},{"id":"sotsial_49","s":"sotsial","n":49,"q":"Ijtimoiy psixologiya faniga \"ijtimoiy faoliyat ierarxiyasi\" tushunchasini olib kirgan olim nomi qaysi javobda to`g`ri ko`rsatilgan?","o":["V. A Yadov","K.Xovland","U.Tomas","P.Tanenbaum"]},{"id":"sotsial_50","s":"sotsial","n":50,"q":"Kauzal atributsiya ma`nosi","o":["lotincha“kauzal\" — sabab, “atributsio\" —bermoq, qo`shib bermoq","yunoncha “Kauazl”_ sabab,”atributsio”_ bermoq, qo`shib bermoq","lotincha“kauzal\" — omil, “atributsio\" —bermoq, qo`shib bermoq","yunoncha “Kauazl”_ sabab,”atributsio”_ bermoq, ayirib bermoq"]},{"id":"sotsial_51","s":"sotsial","n":51,"q":"Qaysi olim va uning shogirdlari stereotiplar ba`zan muloqtni to`g`ri yo`nalganligini ta`minlasa, bosgqa hollarda esa undagu xatoliklarning sababi bo`lishi mumkinligini kuzatishgan","o":["A.A Badalyov","A.N Leontev","B,F Lomov","M.G Andreyeva"]},{"id":"sotsial_52","s":"sotsial","n":52,"q":"Verbal ta`sir","o":["so`z va nutqimiz orqali ko`rsatadigan ta`sirimizdir","ko`z imo ishorasi orqali ta`sir","tana harakatlari orqali ta`sir ettish","Ovoz va tovushlar orqali ta`sir"]},{"id":"sotsial_53","s":"sotsial","n":53,"q":"Verbal","o":["so`zlar","iboralar","jestlar","ovoz tembri ta`sirning asosiy vosiyalari"]},{"id":"sotsial_54","s":"sotsial","n":54,"q":"Noverbal ta`sirning ma`nosi","o":["nutqsiz","tovushsiz","ovozsiz","ohangsiz"]},{"id":"sotsial_55","s":"sotsial","n":55,"q":"Noverbal ta`sirning asosiy vositalari","o":["mimika pantomimik, jestlar, qiliqlar","ovoz toni tembr","tana harakatlari","barmoq harakatlari"]},{"id":"sotsial_56","s":"sotsial","n":56,"q":"Paralingvistik ta`sir bu","o":["Nutqning atrofidagi nutqni bezovchi, uni kuchaytiruvchi yoki susaytiruvchi omillar","Yuz ifodalarining yaqqol namoyon bo`lishi, ko`zlar bilan ishora qilsh","Ovoz chastotasi va kuchi, nutqning ravonligi omillari","tana hatti harakatlari intensivligi, yoki kam namoyon bo`lishi"]},{"id":"sotsial_57","s":"sotsial","n":57,"q":")Olim Megtabyan fikricha, so`zlayotgan odamning gaplari tinglovchiga necha foiz ta`sir otqazadi","o":["7 %","8%","9%","10%"]},{"id":"sotsial_58","s":"sotsial","n":58,"q":"Olim Megtabyan fikricha, so`zlayotgan odamning paralingvistik omillari tinglovchiga necha foiz ta`sir otqazadi","o":["38%","37%","36%","35%"]},{"id":"sotsial_59","s":"sotsial","n":59,"q":"Olim Megtabyan fikricha, so`zlayotgan odamning noverbal harakatlari tinglovchiga necha foiz ta`sir otqazadi","o":["58%","57%","56%","55%"]},{"id":"sotsial_60","s":"sotsial","n":60,"q":"Muloqot samaradorligi nimalarga bog`liq","o":["gapirish va tinglash","kuylash va tinglash","nigoh bilan tasir qilishga","jestlar va mimikalarga"]},{"id":"sotsial_61","s":"sotsial","n":61,"q":"Ta`sir yo`naltirilgan shaxs bu…","o":["ta`sirning adresati","ta`seining tashabbuskorri","ta`sirning obyekti","ta`sirning subyekti"]},{"id":"sotsial_62","s":"sotsial","n":62,"q":"Turli vositalar yordamida insonlarning fikrlari, hissiyotlari va hatti-harakatlariga ta`sir ko`rsata olish bu…","o":["psixologik ta`sir","manipulyativ ya`sir","jismoniy ta`sir","hissiy ta`sir"]},{"id":"sotsial_63","s":"sotsial","n":63,"q":"Tinglash texnikasi nechta","o":["2","3","4","5"]},{"id":"sotsial_64","s":"sotsial","n":64,"q":"Tinglash texnikalari qaysilar","o":["so`zma so`z qaytarish, boshqacha talqin qilish","so`zma so` qaytarsh, eslab qolganini aytsh","eslab qolganini aytish, boshqacha talqin qilish","boshqacha taqlqin qilish, tasavvurdagilarni tasvirlash"]},{"id":"sotsial_65","s":"sotsial","n":65,"q":"Professional tinglash texnikasi necta","o":["aktiv holat, suhbatdoshga qiziqish bildirish, o`ychan jimlik","aktiv holat, suhbatdoshga qiziqish bildirish,","suhbatdoshga qiziqish bildirish, o`ychanjimlik","aktiv holat,o`ychan jimlik"]},{"id":"sotsial_66","s":"sotsial","n":66,"q":"Psixolofik ma`noda guruh tushunchasiga to`g`ri ta`rif bering","o":["umumiy belgilar umumiy faoliyat , muloqot hamda umumiy maqsad asosida birlashgan kishikar uyushmasidir","turli jins vakillari bir maqsad sarimintilishi","turli yosh va tabaqa vakilarining manfatdor birlashuvi va uyushishi","jamiyat rivoji yo`lida birlashgan turli millatlar va ellatlar to`plami"]},{"id":"sotsial_67","s":"sotsial","n":67,"q":"V,M Kraimova bo`yicha guruh turlarini tasniflang","o":["shartli va real guruhlar","shartli va noreal","norasmiy va rasmiy guruhlar","uyushgan va uyushmagan"]},{"id":"sotsial_68","s":"sotsial","n":68,"q":"Real guruhlar nechtaga bolinadi","o":["2","3","4","5"]},{"id":"sotsial_69","s":"sotsial","n":69,"q":"Real guruhlarni tasniflang","o":["labaratoriya tipi va tabiiy guruh","labaratoriya tipi va eksperemental","tabiiy guruh va eksperemental","eksperemental va shartli guruhlr"]},{"id":"sotsial_70","s":"sotsial","n":70,"q":"Y,B Bromley etnik guruhlar psixologiyasida ikki tomonni ajratib beradi. Ular qaysilar","o":["psixik asos va hissiyot sohasi","psixik asos va emotsiya sohasi","hissiyot sohasi va emotsiya sohasi","hissiyot sohasi va fiziologik asos"]},{"id":"sotsial_71","s":"sotsial","n":71,"q":"kichik guruhlarga xos qonunyatlar nechta","o":["5","4","3","2"]},{"id":"sotsial_72","s":"sotsial","n":72,"q":"Kichik guruhlarda odamlar soni nechtagacha bo`ladi","o":["2-40","1-10","40-100","100-200"]},{"id":"sotsial_73","s":"sotsial","n":73,"q":"E.Meyo kichik guruhlarni nechtaga bo`lishni taklif qiladi","o":["2","3","4","5"]},{"id":"sotsial_74","s":"sotsial","n":74,"q":"E.Meyo bo`yica kichik guruhlar tasnifi","o":["rasniy va norasmiy","toq va juft","uyushgan va uyushmagan","ishchilar va rahbarlar"]},{"id":"sotsial_75","s":"sotsial","n":75,"q":"G Haymen tomonidan fanga qanady tushuncha kiritilgan","o":["referent guruh","efferent guruh","ambivalent guruh","rasmiy guruh"]},{"id":"sotsial_76","s":"sotsial","n":76,"q":"Kim ilk bor referent guruh atamasini fanga kiritgan","o":["G hayman","E Meyo","Makdugal","Ross"]},{"id":"sotsial_77","s":"sotsial","n":77,"q":"Referent guruh tushunchasini Hayman nechanchi yilda kiritgan","o":["1942","1943","1944","1945"]},{"id":"sotsial_78","s":"sotsial","n":78,"q":"Agregatsiya bu…","o":["olomon","guruh","kata guuh","kichik guruh"]},{"id":"sotsial_79","s":"sotsial","n":79,"q":"Agregatsiyaga psixologik ta`rif bering","o":["ko`chada tasodifiy hodisani tomosha qilib turgan guruh","oldindan belgilangan va kelishilgan uchrashuv","Maqsadli ravishda bir nechta odamlarning o`zaro birlashishi","ko`chada tasofigiy uchrashgan ikki odam"]},{"id":"sotsial_80","s":"sotsial","n":80,"q":"CH.Kuli hamkorlikning darajasiga ko`ra guruhlarni nechaga bo`ladi","o":["2","3","4","5"]},{"id":"sotsial_81","s":"sotsial","n":81,"q":"Guruhlarning hamkorlik darajasiga ko`ra tasniflagan olim kim","o":["Ch.Kuli","E Meyo","G Hayman","Ross"]},{"id":"sotsial_82","s":"sotsial","n":82,"q":"Konformizm atamasini ma`nosi nima","o":["moslashish","o`zgarish","ko`nikish","o`rganish"]},{"id":"sotsial_83","s":"sotsial","n":83,"q":"Guruh fikriga nomigagina ko`nish va qo`shilish fanda nima deb ataladi","o":["tashqi konformizm","ichki konformizm","yuzaki yondashuv","yuzaki konformizm"]},{"id":"sotsial_84","s":"sotsial","n":84,"q":"Tashqi konformizm bu","o":["guruh fikriga nomigagina qoshilish ammo ruhan qarshi bolish","guruh fikriga nomigagina qoshilish ammo ruhan ham qabul qilish","guruh fikriga to`lig`icha qoshilish va ruhan qabul qilish","guruh fikriga to`lig`icha qoshilish va ruhan rad etish"]},{"id":"sotsial_85","s":"sotsial","n":85,"q":"Ichki konformizm bu","o":["guruh fikriga to`lig`icha qoshilish va ruhan qabul qilish","guruh fikriga nomigagina qoshilish ammo ruhan qarshi bolish","guruh fikriga to`lig`icha qoshilish va ruhan rad etish","guruh fikriga nomigagina qoshilish ammo ruhan ham qabul qilish"]},{"id":"sotsial_86","s":"sotsial","n":86,"q":"Guruh fikriga tolaligicha qo`shilish fanda qanday ataladi","o":["ichki konformizm",") tashqi konformizm","yuzaki yondashuv","yuzaki konformizm"]},{"id":"sotsial_87","s":"sotsial","n":87,"q":"Konformizm necha xil ko`rinishda bo`ladi","o":["2","3","4","5"]},{"id":"sotsial_88","s":"sotsial","n":88,"q":"Konformizm qanday ko`rinishlari bor","o":["yon berish va maqullash","yon berish va itoat etish","maqullash va itoat etsih","maqullash va inkor etish"]},{"id":"sotsial_89","s":"sotsial","n":89,"q":"Konformizm tabiatini tushuntirish uchun eksperemental tadqiqotlar olib brogan olimlarni belgilang","o":["M Sherif, Salomon Ash, Milgram",")M Sherif, Salomon Ash, Ross","Salomon Ash, Milgram, Kuli","Sherif, Milgram, Meyo"]},{"id":"sotsial_90","s":"sotsial","n":90,"q":"rus olimi V.A. Yadov dispozitsion konsepsiyasini yaratib, unda ustanvkalarning necha bosqichini keltirib o`tadi","o":["4","3","2","5"]},{"id":"sotsial_91","s":"sotsial","n":91,"q":"Psixologiyada ijtimoiy ustanovkani qanday atashadi","o":["attityud","affekt","set","bazaviy ustanovka"]},{"id":"sotsial_92","s":"sotsial","n":92,"q":"Attityudni 1942 yil tadqiq etib uni uchta qismga ajratgan olimni ko`rsating","o":["M.Smit","E Meyo","Kuli","Andreyeva"]},{"id":"sotsial_93","s":"sotsial","n":93,"q":"M.Smit bo`yicha ijtimoiy ustanovka qismlar qaysilar","o":["kognitiv, affektiv, konativ","affektiv, konativ effektiv","kognitiv, affektiv, effektiv","kognitiv, emotiv, konativ"]},{"id":"sotsial_94","s":"sotsial","n":94,"q":"Mobil tipga ta`rif bering","o":["harqanday ish bilan mashg`ul bo`lgan sharitda tez muloqotga kirishuvchan","harqanday ish bilan mashg`ul bo`lgan sharitda tez muloqotga kirisha omaydi","harqanday ishga kirisha olaydidan muloqotchan bolmagan tip","harqqanday sharoitga kirisha olmaydi lekin muloqotga tez kirishadi"]},{"id":"sotsial_95","s":"sotsial","n":95,"q":"Rigid tipga ta`rif bering","o":["bir faoliyatdan ikkinchisiga ko`chishi qiyin, tavakkaliga ish qiymaydi","harqanday ish bilan mashg`ul bo`lgan sharitda tez muloqotga kirishuvchan","harqanday ish bilan mashg`ul bo`lgan sharitda tez muloqotga kirisha omaydi","harqqanday sharoitga kirisha olmaydi lekin muloqotga tez kirishadi."]},{"id":"sotsial_96","s":"sotsial","n":96,"q":"Qaysi shaxs “ Qilich bilan har narsa qilish mumkin, faqat uning ustiga o’tirib bo’lmaydi” deb aytgan edi.","o":["Napalyon","Jon Lokk","Platon","Leontev"]},{"id":"sotsial_97","s":"sotsial","n":97,"q":"Laper nechanchi yilda eksperement o’tkazgan ustanovka bo’yicha?","o":["1934","1940","1939","1942"]},{"id":"sotsial_98","s":"sotsial","n":98,"q":"Shaxs ijtimoiylashuvi yana qaysi so’z bilan qo’llaniladi ?","o":["Sotsializatsiya","Attiyud","Bazaviy","Qadryat"]},{"id":"sotsial_99","s":"sotsial","n":99,"q":"Guruhlarning turlari nechta ?","o":["4","2","3","5"]},{"id":"sotsial_100","s":"sotsial","n":100,"q":"Muloqotning psixologik tizimi nechta?","o":["3","4","5","2"]},{"id":"sotsial_101","s":"sotsial","n":101,"q":"Tovushlar, to’xtalishlar, duduqlanish, yo’tal, til bilan amalga oshiriladigan harakatlar, nidolar bu qaysi psixologik ta’sirga kiradi?","o":["Paralingivistik","Verbal","Noverbal","Intraktiv"]},{"id":"sotsial_102","s":"sotsial","n":102,"q":"Qaysi olim “ birinchi marta ko’rishib turgan suhbatdoshlardagi ta’ssurotlarning ijobiy gapirgan gaplari 7% ” ta’ir qilishniaytgan?","o":["Megrabyan","Yadov","Laper","Leontev"]},{"id":"sotsial_103","s":"sotsial","n":103,"q":"Proffisonal tinglash texnikasiga qaysilar kiradi?","o":["Aktiv holat, samimiy, o’ychan-jimlik","Aktiv holat, tez-tez gapirish","O’chan-jimlik","Samiiy qiziqish bildirish"]},{"id":"sotsial_104","s":"sotsial","n":104,"q":"Qaysi olim talabalarga turlicha qiyofali shaxslarning fotosur’atlarini ko’rsatgan?","o":["Badalyev","Smitt","Laper","Megrabyan"]},{"id":"sotsial_105","s":"sotsial","n":105,"q":"“Obyektiv kuzatish”– bu?","o":["Chetdan kuztish","Ichkaridan kuzatish","Kuzatmaslik","O’z-o’zini kuzatish"]},{"id":"sotsial_106","s":"sotsial","n":106,"q":"Qaysi metod Sotsialogiyadan kirib kelgan?","o":["Hujjatlarni o’rganish metodi","Kuzatish metodi","Test metodi","So’roq metodi"]},{"id":"sotsial_107","s":"sotsial","n":107,"q":"Iboralar, tushunchalarni analiz qilish metodi qaysi?","o":["Kontent-analiz","Hujjatlarni o’rganish metodi","Kuzatish metodi","So’rovnoma metodi"]},{"id":"sotsial_108","s":"sotsial","n":108,"q":"X.Lassuell va B.Berelsonlar qaysi metodni gazetalarda ilk marotaba qo’llagan?","o":["Kontent-analiz metodi","So’rovnoma metodi","Test metodi","Hujjatlarni o’rganish metodi"]},{"id":"sotsial_109","s":"sotsial","n":109,"q":"X.Lassuel va B.Berelson qaysi millat vakili?","o":["AQSH","Britaniya","Ispaniya","Avstriya"]},{"id":"sotsial_110","s":"sotsial","n":110,"q":"Odatdagi anketa tuzilishi jihatdan nechta qismga bo’linadi?","o":["3 ta","2 ta","1 ta","5 ta"]},{"id":"sotsial_111","s":"sotsial","n":111,"q":"“Rorshaxning siyoh dog’lari” proyektiv usuli qachondan ishlatila boshlangan?","o":["1921-yilda","1925-yilda","1930-yilda","1919-yilda"]},{"id":"sotsial_112","s":"sotsial","n":112,"q":"Rorshaxning “Siyoh dog’lari” proyektiv usuli nechta dog’dan iborat?","o":["10 ta","12 ta","9 ta","11 ta"]},{"id":"sotsial_113","s":"sotsial","n":113,"q":"Qaysi olimning proyektiv usulida “ Hayotda te-tez uchrab turadigan ziddiyatli vaziyatlarni aks ettirgan rasmlar” beriladi?","o":["Rozentsveyg","Rorshax","Klimov","Bandura"]},{"id":"sotsial_114","s":"sotsial","n":114,"q":"Ijtimoiy psixologiya taraqqiyotiga qaysi fan sezilarli hissa qo’shgan?","o":["Falsafa","Tarix","Huquqshunoslik","Tabiatshunoslik"]},{"id":"sotsial_115","s":"sotsial","n":115,"q":"Ijtimoiy psixologiyaga “Ijtimoiy fakt” tushunchasini kim kiritgan?","o":["G.Tard","Gobs","O.Kont","Spenser"]},{"id":"sotsial_116","s":"sotsial","n":116,"q":"Bixeviorizm yo’nalishlari doirasida ijtimoiy psixologik tadqiqotlar avvalo kimlar nomi bilan bog’liq?","o":["K.Xoll va V. Skinner","K. Miller va ~Dollard","Dj. Tibo va G. Kelli","G.Tard"]},{"id":"sotsial_117","s":"sotsial","n":117,"q":"Psixoanaliz doirasida ijtimoiy psixologik tadqiqotalarni qaysi olimlar ishlab chiqishgan?","o":["E.From va Dj. Salliven","K.Miller va G. Tard","Dj. Tibo va G. Kelli","Dollard"]},{"id":"sotsial_118","s":"sotsial","n":118,"q":"Gerbart Mid qaysi nazariyaga asos solgan?","o":["Intraktsionizm","Kognitivizm","Psixoanaliz","Rollar nazariyasi"]},{"id":"sotsial_119","s":"sotsial","n":119,"q":"Referent guruhlar nazariyasiga kimlar asos slogan?","o":["G.Xeymen va R.Metron","Dj. Tibo va G. Kelli","K.Levin","G. Kelli va Dj.Tibo"]},{"id":"sotsial_120","s":"sotsial","n":120,"q":"Qaysi olim “ Muloqot shunchalik ko’p jarayon unda bir vaqtning o’zida quyidagilar kiradi: Individlarning o’zaro tasir jaroyoni”","o":["F.Paragin","K.Lekin","Dj.Tibo","G.Kelli"]},{"id":"sotsial_121","s":"sotsial","n":121,"q":"Muloqotning psixologik tizimini G.Andreeva bo’yicha strukturasi xato berilgan javobni toping?","o":["Xulq-atvor boshqaruvi","Kommunikativ tomoni","Intreaktiv tomoni","Perseptiv tomoni"]},{"id":"sotsial_122","s":"sotsial","n":122,"q":"B.Lomov bo’yicha muloqotning funksiyalari qaysi qatorda to’g’ri berilgan?","o":["Ma’lumotlar almashinuvi","Muloqotning perseptiv tomoni","Kommunikativ tomoni","Intreaktiv tomoni"]},{"id":"sotsial_123","s":"sotsial","n":123,"q":"“Guruhlararo munosabatlarga taalluqli fenomenlarni tabiiy sharoitlarda maxsus reja asosida tekshirib o’rgangan” amerikalik psixolog kim?","o":["M.Sherif","F.Paragin","K.Levin","Dj. Tibo"]},{"id":"sotsial_124","s":"sotsial","n":124,"q":"Ijtimoiy drammaturgiya nazriyalarni shakllantirgan psixolog kim?","o":["F. Gofman","E.G’oziyev","Andreva","V.Karimova"]},{"id":"sotsial_125","s":"sotsial","n":125,"q":"Oila va oilaviy munosabatlarda o’zbek psixologlardan tadqiqot olib borgan shaxs xato berilgan javobni toping?","o":["M.Davletshin","F.Shoumarov","V. Karimova","N. Sog’inov"]},{"id":"sotsial_126","s":"sotsial","n":126,"q":"Muomala psixologiyasi muammolarida tadqiqot olib borgan shaxs?","o":["E.G’oziyev","M. Davletshin","F. Shoumarov","N.Sog’inov"]},{"id":"sotsial_127","s":"sotsial","n":127,"q":"Ziddiyatli holatlarda tadqiqot olib borgan shaxs qaysi qatorda to’g’ri ko’rsatilgan?","o":["T.Adizova","N. Sog’inov","F. Shoumarov","M.Davletshin"]},{"id":"sotsial_128","s":"sotsial","n":128,"q":"M.Andrevaning ijtimoiy psixologiyaning mavzu baxsi haqidagi hozirgi zamon qarashlarini umumlashtirib, bu o’rinda ……… ta xil yondashish borligini e’tirof etgan.","o":["3 ta","2 ta","4 ta","5 ta"]},{"id":"sotsial_129","s":"sotsial","n":129,"q":"Ijtimoiy xulq-atvor instinktlar nazariyasi qaysi davlatda vujudga kelgan?","o":["Angliya","AQSH","Italiya","Rossiya"]},{"id":"sotsial_130","s":"sotsial","n":130,"q":"Itimoiy xulq-atvor nazriyasi nechanchi yilda shakllandi?","o":["1908-yilda","1910-yild","1900-yilda","1890-yilda"]},{"id":"sotsial_131","s":"sotsial","n":131,"q":"Ijtimoiy xulq-atvor instinktiga kim tamonidan asos solingan?","o":["U.Makdugoll","M.Davletshin","S.Xoll","G. Tard"]},{"id":"sotsial_132","s":"sotsial","n":132,"q":"Dj.Bolduin kitobini toping","o":["“Ijtimoiy psixologiya bo’yicha tadqiqotlar”","“Ijtimoiy psixologiya”","“Ijtimoiy psixologiyaga kirish”","“Umumiy psixologiya”"]},{"id":"sotsial_133","s":"sotsial","n":133,"q":"Qaysi olim “Ikki turli irsiyat haqida – tabiiy va ijtimoiy irsiyat” haqida fikr bildirgan?","o":["Dj. Bolduin","S. Xoll","G. Tard","U.Makdugoll"]},{"id":"sotsial_134","s":"sotsial","n":134,"q":"Qaysi davlatda affect holatida ro’y bergan jinoyatga aybni yumashatuvchi holat sabab bo’lgan. Hattoki maxsus modda ham kiritilgan? Bu qaysi davlat?","o":["Italiya","AQSH","Angliya","Ispaniya"]},{"id":"sotsial_135","s":"sotsial","n":135,"q":"Qaysi olim o’z davlatida maxsus qonun kiritilishiga sababchi bo’lgan?","o":["S. Sigeli","Dj. Bolduin","U. Makdugoll","S.Xoll"]},{"id":"sotsial_136","s":"sotsial","n":136,"q":"“Omma jinoyatlari” kitobining muallifi?","o":["S. Sigeli","G. Lebon","G. Tard","U.Makdugoll"]},{"id":"sotsial_137","s":"sotsial","n":137,"q":"“Omma psixologiya” kitobining mualiffi?","o":["G. Lebon","S.Sigeli","U.Makdugoll","Dj.Bolduin"]},{"id":"sotsial_138","s":"sotsial","n":138,"q":"Ommaviy hodisalarni o’rganish natijasida nechanchi yilda ilk ktob bosmadan chiqarildi?","o":["1890 –yilda","1900-yilda","1870-yilda","1901-yilda"]},{"id":"sotsial_139","s":"sotsial","n":139,"q":"“Taqlid qilish qonunlari” muallifini toping?","o":["G.Tard","Dj.Bolduin","S.Sigeli","G.Lebon"]},{"id":"sotsial_140","s":"sotsial","n":140,"q":"“Agar odam ozgina bo’lsa ham o’zini anglasa, demak u o’z-‘o’ziga ko’rsatmalar bera oladi” Ushbu gap muallifi kim?","o":["T. Shibutani","Levin","S. Sigeli","G. Tard"]},{"id":"sotsial_141","s":"sotsial","n":141,"q":"Rossiyada XIX asrning 20-yillardan boshlab ijtimoiy psixologiya rivojlana boshladi. Bu borada rus ijtimoiy psixologiyasining asoschisi deb …….. aytish mumkin.","o":["V.M.Bexterev","M.A.Restner","Yu. Vasilev","K. Levin"]},{"id":"sotsial_142","s":"sotsial","n":142,"q":"“Olomon va omma” asarining muallifi...","o":["Gustav Lebon","Monteske","Gegel","Z.Freyd"]},{"id":"sotsial_143","s":"sotsial","n":143,"q":"Olomon ichidagi odamlar xatti – xarakatlariga ta’sir etuvchi omillar","o":["Taqlid qilish, ta’sirlanish, anonimlik","Taqlid, ongsizlik, faollik","Ta’sirlanish, instinkt, stress","Anonimlik, ong tormozlanishi, reflektorlik"]},{"id":"sotsial_144","s":"sotsial","n":144,"q":"Ijtimoiy xulq-atvor instinktlari nazariyasining asoschisi kim?","o":["inglizpsixologiUilyamMakdugall","rus psixologiA.V.Petrovskiy","o‘zbek psixologi E.G‘.G‘oziev","Italiyalik huquqshunos S.Sigeli"]},{"id":"sotsial_145","s":"sotsial","n":145,"q":"SHaxsning konkret hayotiy vaziyatlardagi huquq va burchlaridan iborat harakatlari majmuini bildiruvchi tushuncha nima?","o":["Rol","Norma","Sanksiya qilish","Rollardagi nizo"]},{"id":"sotsial_146","s":"sotsial","n":146,"q":"“Inson avvalo kishini diqqat-e’tiborini o‘ziga qaratadigan sifatlarini anglaydi” deb aytgan olimni aniqlang?","o":["Dj.Mill","V.Vundt","I.S. Kon","Markus"]},{"id":"sotsial_147","s":"sotsial","n":147,"q":"“O‘z-o‘zini anglash – bu birgalikdagi faoliyati tufayli birlashgan odamlarni ko‘zlari bilan boqishdir” deb aytgan olimni aniklang?","o":["Dj.Mid","A.N.Leontev","I.S. Kon","Z.Freyd"]},{"id":"sotsial_148","s":"sotsial","n":148,"q":"Munosabat kategoriyasi ..........","o":["insonlarning birgalikdagi harakatlarmda,sub’ekt – sub’ekt munosabatida namoyon bo‘ladi","SHaxslarning o‘zaro ta’sirlashuvi","Inson avvalo kishini diqqat-e’tiborini o‘ziga qaratadigan sifatlarini anglaydi","Odamlarni hamkorlikdagi faoliyati jarayonida bir – brini tushunishi"]},{"id":"sotsial_149","s":"sotsial","n":149,"q":"SHaxslar o‘rtasida sub’ektiv kechadigan aloqalarga nima deyiladi?","o":["SHaxslararo munosabat","SHaxslarning o‘zaro tushunishi","SHaxslar o‘rtasidagi kechinmalar","SHaxslarning o‘zaro ta’sirlashuvi"]},{"id":"sotsial_150","s":"sotsial","n":150,"q":"Muomalada vizual kontakt bu ....","o":["Suxbatdoshlarning ko‘zlar orqali aloqasi","Suxbatdoshga irodaviy ta’sir etish","Suxbatdoshga xumrayib qarash","Suxbatdoshning kayfiyatiga"]},{"id":"taraqqiyot_1","s":"taraqqiyot","n":1,"q":"E.Erikson shaxs taraqqiyotini nechata davrga ajratgan?","o":["8","5","7","11"]},{"id":"taraqqiyot_2","s":"taraqqiyot","n":2,"q":"“Akseleratsiya” termining ma’nosi nima?","o":["Tezlatish","Umumlashtirish","Tiklash","Sekinlashish"]},{"id":"taraqqiyot_3","s":"taraqqiyot","n":3,"q":"Yetuklik necha bosqichga ajratiladi?","o":["3","4","5","6"]},{"id":"taraqqiyot_4","s":"taraqqiyot","n":4,"q":"Yetuklik davrida yetakchi faoliyat nima?","o":["Mehnat","O’qish","Shaxsiy intim muloqat","Donishmandlik"]},{"id":"taraqqiyot_5","s":"taraqqiyot","n":5,"q":"Keksalik davrida qanday o’zgarishlar sodir bo’ladi?","o":["Biologik, ijtimoiy, psixologik","Biologik","Ijtimoiy","Psixologik"]},{"id":"taraqqiyot_6","s":"taraqqiyot","n":6,"q":"Keksalik haqidagi fan nima deyiladi?","o":["Gerontologiya","Akmeologiya","Pedalogiya","Psixologiya"]},{"id":"taraqqiyot_7","s":"taraqqiyot","n":7,"q":"Dunyo aholisining keksayishi ro’y bermoqda , bunga asosiy sabablar nimada?\n1.tug’ilishning kamayishi\n2.salomatlikning yaxshilanishi\n3.kichik va katta yoshdagilarda o’lim sonining kamayishi\n4.hayotning individual davomiyligining ortishi","o":["1,2,3,4","1,2,3","2,3,4","1,3,4"]},{"id":"taraqqiyot_8","s":"taraqqiyot","n":8,"q":"Bromley qarilikni 3 bosqichga ajratgan. Ushbu davlarni yoshi va nomi mos javobni toping?\n1.65-70yosh\n2.70-yoshdan keyin\n3.110-yoshgacha\na.sevimli ishdan uzoqlashish\nb.keksalik\nc.munkillaganlik","o":["1-a; 2-b;3-c","2-b;1-c; 3-a","1-c; 2-b; 3-a","3-b,2-a, 3-c"]},{"id":"taraqqiyot_9","s":"taraqqiyot","n":9,"q":"Keksalik davridagi inqirozni yumshatish strategiyasi nima deyiladi?","o":["hayotga yangicha qarash","ijtimoiy","Gerontologiya","Rekaputulyatsiya"]},{"id":"taraqqiyot_10","s":"taraqqiyot","n":10,"q":"Ko’pchilik olimlarning tadqiqot natijalaridan aniqlanishicha keksayish necha yoshdan boshlanadi?","o":["ayollarda 55 ,erkaklarda 60","erkaklarda 55, ayollarda 70","umumiy 70","Umumiy 65"]},{"id":"taraqqiyot_11","s":"taraqqiyot","n":11,"q":"Keksalarda uchraydigan salbiy tiplar qaysi?","o":["agressiv,maxmadonalar","Yashash uchun kurash","Baxillar","Xushchaqchaqlar"]},{"id":"taraqqiyot_12","s":"taraqqiyot","n":12,"q":"“Katta Katon yoki keksayish haqida” asar muallifi kim?","o":["Mark Tulliy Tsitseron","Xoll","L.Vigotskiy","E.Erikson"]},{"id":"taraqqiyot_13","s":"taraqqiyot","n":13,"q":"«Keksaysh» nomli monografiyaning muallifi kim?","o":["Xoll","Mark Tulliy Tsitseron","L.Vigotskiy","E.Erikson"]},{"id":"taraqqiyot_14","s":"taraqqiyot","n":14,"q":"Gerontologiya bu grekcha so`z bo`lib","o":["keksayishning, keksalikning kelib chiqishi demakdir","navqironlik, jo‘shqinlik demakdir","passivlik, pessimistik demakdir","optimistik, altruistik demakdir"]},{"id":"taraqqiyot_15","s":"taraqqiyot","n":15,"q":"Geriatriya so`zining ma’nosi nima?","o":["keksaygan inson shaxsini davolash","tibbiyot uskunalarini ishlatish","mexnatga jalb qilish","dam olish"]},{"id":"taraqqiyot_16","s":"taraqqiyot","n":16,"q":"Involyutsiya tushunchasining ma’nosi nima?","o":["evolutsiyaning teskarisi bo`lib, o`sishdan orqaga qaytishni ifodalaydi","bosqichma-bosqich shakllanish","o‘sishdan to‘xtab qolish","Rivojlanish, taraqqiyot"]},{"id":"taraqqiyot_17","s":"taraqqiyot","n":17,"q":"Gerogigiena nima?","o":["keksaygan odamning salomatligini saqlash va mustahkamlash sohasidir","psixogigienaning asosiy soxasi","tibbiy psixologiyadagi asosiy usul","bolalarni salomatligini asrash tadbirlari"]},{"id":"taraqqiyot_18","s":"taraqqiyot","n":18,"q":"Geteroxronlik- tushunchasiga ta’rif bering?","o":["bir xil yoshdagi odamlarda ruhiy jarayonlarning turlicha (har xil vaqt va muddatda) namoyon bo`lishidir","evolutsiyaning teskarisi bo`lib, o`sishdan orqaga kaytishni ifodalaydi","bosqichma-bosqich shakllanish","o‘sishdan to‘xtab qolish"]},{"id":"taraqqiyot_19","s":"taraqqiyot","n":19,"q":"I.V.Davidovskiy «Keksayish nima? nomli asarida ta’kidlaganidek inson 50—60 yoshga to`lganda yoki undan oshgan chog`ida ... nima sodir bo’ladi?","o":["yetuklikning kechikkan davriga kirib keladi","bir xil yoshdagi odamlarda ruhiy jarayonlarning turlicha (har xil vaqt va muddatda) namoyon bo`ladi","evolutsiyaning teskarisi bo`lib, o`sishdan orqaga kaytishni ifodalaydi","bosqichma-bosqich shakllanish"]},{"id":"taraqqiyot_20","s":"taraqqiyot","n":20,"q":"P.P.Lazerev 1928 yilda umr o`tishi bilan sezgiga aloqador nima xaqida gapirgan edi?","o":["ko`ruv apparati markaziy etnologiyasining xiralashuvini","ta’m-maza yo’qoladi","eshitish regressiyani","mns ishlashi sekinlashuvini"]},{"id":"taraqqiyot_21","s":"taraqqiyot","n":21,"q":"V.Mixaylova—Lukasheva, M.M.Aleksandrovskaya kabi olimlarning fiziologik va gistologik tadqiqotlarida nimalar o‘rganilgan?","o":["keksalarning asab sistemasi, bosh miya tuzilishi o`zgarishi","ko`ruv apparati markaziy etnologiyasining xiralashuvini","suyaklar kotishi","regressiyani"]},{"id":"taraqqiyot_22","s":"taraqqiyot","n":22,"q":"Pakoning fikricha.","o":["idrok qilinayotgan ob’ekt va uning stimullari qanchalik murakkablashib borsa, tajribada yosh davrining farqlari shunchalik ortib boradi","sensor informatsiyani qayta ishlash va stimullarni baholash uchun keksa kishilarga ko`p vaqt kerak.","Ko`rish pasayishining ikkita sababi bo`lib, bir ko`z gavhari-ning torayishi, ikkinchisi ko`z akkomodatsiyasining yomonlashuvidir","ko`ruv apparati markaziy etnologiyasining xiralashuvini"]},{"id":"taraqqiyot_23","s":"taraqqiyot","n":23,"q":"Amerikalik psixolog Veksler keksayishda aqlni o`lchash uchun qachon maxsus test ishlab chiqqan?","o":["1939","1940","1948","1950"]},{"id":"taraqqiyot_24","s":"taraqqiyot","n":24,"q":"Keksalik davriga necha yoshdagi erkak va ayollar kiradi?","o":["61(56)-74 yoshdagilar","50-60- 75 yoshdagilar","75-90 yoshagilar","90-va undan keyingi yosh"]},{"id":"taraqqiyot_25","s":"taraqqiyot","n":25,"q":"Qarilik davri necha yoshlarni kamrab oladi?","o":["75-90","55-60-75","61(56)-74 yoshdagilar","50-60-75 yoshdagilar"]},{"id":"taraqqiyot_26","s":"taraqqiyot","n":26,"q":"I.Baylash va ~ Zabeklar keksalarda qanday jarayonlarni o‘rgangan?","o":["xotira, idrok, mantiqiy tafakkur, eruditsiya, nutq sur’ati kabilarni","temperament, xarakter, qobiliyatni","motivatsiyani, ehtiyojni","individual xususiyatlarni"]},{"id":"taraqqiyot_27","s":"taraqqiyot","n":27,"q":"Bromley qariyalarda nimani aniqlagan?","o":["ijodiy tafakkurning pasayishi, o`ta qiyinchilik bilan yangi sharoitga moslashuvini va dogmatizmga asoslanishini","xotira, idrok, mantiqiy tafakkur, eruditsiya, nutq sur’ati kabilarni","temperament, xarakter, qobiliyatni","motivatsiyani, ehtiyojni"]},{"id":"taraqqiyot_28","s":"taraqqiyot","n":28,"q":"Grekov so`z assotsiatsiyasi metodi asosida tekshirgan?","o":["keksalarda xotira jarayonining xususiyatini","keksalarda diqqat jarayonining xususiyatini","keksalarda sezgi jarayonining xususiyatini","keksalarda idrok jarayonining xususiyatini"]},{"id":"taraqqiyot_29","s":"taraqqiyot","n":29,"q":"G.Leman qaysi bastakorni o‘rganib, uning durdona asarlari keksalikda yaratilganini aniqlagan?","o":["I.Bax","I. Motsart","N.Bertucholli","E.Erikson"]},{"id":"taraqqiyot_30","s":"taraqqiyot","n":30,"q":"Uzoq umr ko‘ruvchilar davri necha yoshlarni o‘z ichiga oladi?","o":["90 va undan kattalar","55-60-75","75-90","50-75"]},{"id":"taraqqiyot_31","s":"taraqqiyot","n":31,"q":"To`g`ri fikrlarni aniqlang.","o":["G.Ananev tadqiqot metodlarini 3 guruhga bo`lgan.","Tabiiy eksperimentni birinchi marta F.Lazurskiy taklif etgan.","Rorshaxning “siyoh dog`lari” testi 8 ta suratdan iborat","Sotsiometriya metodini birinchi bo`lib amerikalik psixollog J.Moreno taklif qilgan"]},{"id":"taraqqiyot_32","s":"taraqqiyot","n":32,"q":"Egosentrik nutq nutqning qanday shakli?","o":["Bog`cha bolasining o`yini bilan olib boriladigan va bolalarning o`z-o`ziga qaratilgan nutqi","Nutq faoliyatining ovoz chiqarmasdan ifoda etiladigan alohida turi","O`z-o`ziga mahliyo bo`lish, o`zining fazilatlari haqida yuqori fikrga ega bo`lish","Nutq faoliyatining ovoz chiqarib ifoda etiladigan alohida turi"]},{"id":"taraqqiyot_33","s":"taraqqiyot","n":33,"q":"L.Vigotskiy psixik hodisalarni tadqiq qilishda qanday metodni ishlab chiqqan?","o":["Eksperimental-genetik metodni","Eksperimental metodni","Kuzatuv metodini","Analiz-sintez metodini"]},{"id":"taraqqiyot_34","s":"taraqqiyot","n":34,"q":"Involyutsiya jarayoni qanday kechadi?","o":["Jadal rivojlanishga tabiiy sur’atda hosil bo`lganlar yo`q qilinadi yoki tubdan yangilanadi","Jadal rivojlanishga tayanadi","Rivojlanishda qoloqlik kuzatiladi","Rivojlanishning doimiy bosqichlarida sodir bo`lib turadi"]},{"id":"taraqqiyot_35","s":"taraqqiyot","n":35,"q":"Bolalar rivojlanishida ikkita omil konvergensiyasi nazariyasi asoschisi kim?","o":["V.Shtern","K.Levin","G.Olport","Byuler"]},{"id":"taraqqiyot_36","s":"taraqqiyot","n":36,"q":"Bola to’g’ri yurishni, muloqotga kirishishni,predmetli faoliyatni egallash xususiyatini qaysi davrda egallaydi?","o":["ilk bolalik davrida","chaqaloqlik davrida","go’daklik davrida","kichik maktab yoshi davrida"]},{"id":"taraqqiyot_37","s":"taraqqiyot","n":37,"q":"Nutqning jadallik bilan rivojlanishi qaysi davrga to’g’ri keladi?","o":["ilk bolalik davri","go’daklik davri","maktabgacha yosh davri","kichik maktab yoshi davri"]},{"id":"taraqqiyot_38","s":"taraqqiyot","n":38,"q":"Kichik maktab yoshi davri necha yoshlarni o’z ichiga oladi?","o":["7-11 yosh","9-10 yosh","6-10 yosh","8-11 yosh"]},{"id":"taraqqiyot_39","s":"taraqqiyot","n":39,"q":"6 yoshdagi normal rivojlanayotgan bola o’z nutqida qanchagacha so’z ishlata oladi?","o":["3000-7000","3000-6000","3000-5000","3000-8000"]},{"id":"taraqqiyot_40","s":"taraqqiyot","n":40,"q":"Kichik maktab yoshida yuzaga keladigan yangi psixologik tuzilma nimalardan iborat?","o":["intellektual refleksiya","erkinlik, refleksiya va katta bo’lganligini his etish","erkinlik, ish-harakat va fikrlarning ichki rejasi","tashabbuskorlik, tez xafa bo’lish"]},{"id":"taraqqiyot_41","s":"taraqqiyot","n":41,"q":"Kichik maktab yoshi davrida yetakchi faoliyat qaysi?","o":["o’qish faoliyati","o’yin va mehnat faoliyati","predmetli","rasm chizish"]},{"id":"taraqqiyot_42","s":"taraqqiyot","n":42,"q":"Kichik maktab yoshidagi bolalarning psixik rivojlanishida ta’limning rolini aniqlang?","o":["bilish jarayonlarining rivojlanishi, ta’lim olishdagi muammolarni yechishda tafakkur jarayoning shakllanishi","kuzatuvchanlik va ixtiyoriy diqqat, ijodiy xayol, mavhum tafakkurning shakllanishi","jamoa shaklidagi va faoliyatning shakillari","harakatlantiruvchi mexanizmlari, uzviyligi,uzluksizligi"]},{"id":"taraqqiyot_43","s":"taraqqiyot","n":43,"q":"Kichik maktab yoshidano’smirlikka o’tishdagi inqrozning belgilari nimalarda namoyon bo’ladi?","o":["maktabga umuman salbiy munosabat, unga borish majburiy emas, o’quv topshiriqlarini bajarishni istamaslik, o’qituvchilarbilan nizolashishlar","axloq normalari va xulq-atvor qoidalarini egallaydi","o’z “MEN” ini va o’z psixologik xususiyatlarini anglay boshlashi","intellekt ko’rsatkichlarining nihoyatda notekisligi"]},{"id":"taraqqiyot_44","s":"taraqqiyot","n":44,"q":"Kichik maktab yoshida tafakkurning qaysi shakli rivojlangan?","o":["tushuncha","umumiy","xulosa","hukm"]},{"id":"taraqqiyot_45","s":"taraqqiyot","n":45,"q":"Shaxs ijobiy sifatlariga misol?","o":["mehnatsevarlik","qo`rqoqlik","laqmalik","sabrsizlik"]},{"id":"taraqqiyot_46","s":"taraqqiyot","n":46,"q":"Ruhiy jarayonlarning senzitivlik xususiyati qaysi yosh davriga to`g`ri keladi?","o":["kichik maktab","katta maktab","bog`cha yoshi","o`smirlik"]},{"id":"taraqqiyot_47","s":"taraqqiyot","n":47,"q":"Bog`cha yoshidagi bola mustaqilligi oshishiga qaysi faoliyat ta`sir qiladi?","o":["o`yin","mehnat","o`qish","predmetli o’yin"]},{"id":"taraqqiyot_48","s":"taraqqiyot","n":48,"q":"Uch yoshli bolalarda predmetlar bilan muloqotga kirishish natijasida tafakkurning qaysi turi rivojlanadi?","o":["ijodiy","ilmiy","mantiqiy","mavhum"]},{"id":"taraqqiyot_49","s":"taraqqiyot","n":49,"q":"Bog`cha yoshidagi bolalarda qanday odatlar ko`p uchraydi?","o":["uyatchanlik","botirlik","jasurlik","qo`rqoqlik"]},{"id":"taraqqiyot_50","s":"taraqqiyot","n":50,"q":"Bolalarda qanday temperament tiplari mavjud?","o":["ekstrovert","introvert","xolerik","sangvenik"]},{"id":"taraqqiyot_51","s":"taraqqiyot","n":51,"q":"Tug`ilgandan bir yoshgacha shaxs shakllanishini qaysi faoliyat yetaklab boradi?","o":["hissiy muloqot","o`yin","o`qish","mehnat"]},{"id":"taraqqiyot_52","s":"taraqqiyot","n":52,"q":"Taraqqiuot psixologiyasining fan sifatida o’rganish sohasi qaysi javobda ko’rsatildi.","o":["Odam psixikasining yosh davrlar dinamikasini, rivojlanayotgan odam shaxsining psixik sifatlarini","psixik jarayonlarning ontogenezini o’rganadi;","Maktabgacha tarbiyada va maktabdagi ta’lim va tarbiya jarayonida bolalarda tafakkurning rivojlanish jarayonini o’rganadi;","O’quvchilarning bilish faoliyatini va ularda konkret va mavhum tushunchalarini shakllantirish jarayonlarni o’rganadi."]},{"id":"taraqqiyot_53","s":"taraqqiyot","n":53,"q":"Pedagogik psixologiya fan sifatida o’rganadigan soxasini ko’rsatgan javobni aniqlang:","o":["Ta’lim va tarbiyaning psixologik konuniyatlarini va o’kituvchi psixologiyasini o’rganadi;","Shaxsning shakllanishiga xos xususiyatlarni va psixologik-pedagogik tadqiqotlarga xos qonuniyatlarni o’rganadi;","Sotsiometrik metod asosida sinfdagi o’kuvchilarning shaxslararo munosabatini o’rganadi;","Shaxsning shakllanishida mulokot va ijtimoiy sifatlarning shakllanish mexanizmlarni o’rganadi"]},{"id":"taraqqiyot_54","s":"taraqqiyot","n":54,"q":"Bola psixik rivojlanishining shartlari nimalardan iborat.","o":["Bolaning odamlar orasidagi xayoti, psixik faolligi, ijtimoiy tashkil etilgan va rag’batlantirib turuvchi faoliyati.","Darsda tashqi olamdagi narsa va hodisalar haqida bilim va tushunchalarning shakllanishi;","Bolaning shaxs sifatida rivojlanishi va unda tasavvurlarning xamda xulq-atvor xaqidagi bilimlarning shakllanishi;","Bolaning rivojlanishida va uning o’yin jarayonida bilim va ko’nikmalarning shakllanishi"]},{"id":"taraqqiyot_55","s":"taraqqiyot","n":55,"q":"Bolaning psixik rivojlanishi ta’minlovchi omillar va shart-sharoitlar qaysi javobda berilgan.","o":["Tabiiy va sotsial muxit, maktabgacha tarbiya muassasalaridagi tarbiya va maktabdagi ta’lim;","Boladagi kobiliyat kurtaklari, irsiyat, bosh miya imkoniyatlari bilan bog’lik bo’lgan biologik faktor;","Oliy nerv faoliyatining tipi bilan bog’lik bo’lgan asab tizimiga xos kuch va xarakatchanlik.","Barcha javoblar to’g’ri"]},{"id":"taraqqiyot_56","s":"taraqqiyot","n":56,"q":"Ijtimoiy muxit va ijtimoiy munosabatlar boladadagi anotomik fiziologik o’zgarishlarga bog’liq.","o":["Ilk bolalik davrida shakllanadigan muxim sifatlar nimalardan iborat?","Tik turib yura olish, predmetli faoliyat va nutkini egallash;","Odamlar gap-so’zlarini tushunish va shaxsiy faol nutkini shakllanishi;","Katta yoshdagi odamlar bilan nutk vositasida mulokotga kirisha olish imkoniyati;"]},{"id":"taraqqiyot_57","s":"taraqqiyot","n":57,"q":"Maktabgacha tarbiya yoshidagi bolaning psixik taraqqiyotiga xos xususiyatlar bayon etilgan javobni aniqlang.","o":["Bolada ikkinchi signal tizimining jadval rivojlanib borishi va tafakkurning shakllanishi, murakkab tushunchalar paydo bo’lishi, ilmiy bilim va tushunchalarining shakllanishi;","Shu davrda ko’z kuvvatini o’tkirlashishi, eshitish organini rivojlanishi, lug’at boyligi ortishi, diqqat va xotira xajmining kengayishi psixik jarayonlarda ixtiyoriklikning ortib borishi;","So’zlar ishlatilishi va boshka tafakkur shakllarining bola faoliyati jarayonida ko’llanilishi;","Bola rivojlanishiga ta’sir etuvchi yangi ijtimoiy sharoitini kelib chikishini, bu sharoitning bola syujetli - rolli o’yinlarida ifodalanishi; o’z - o’zini tushunish va o’z-o’zini baxolashning o’sishi; xarakat motivlari va shaxsiy xulk - atvorini boshqalar talabiga moslashtirilishi, o’quv faoliyati elementlarini o’zlashtirilishi"]},{"id":"taraqqiyot_58","s":"taraqqiyot","n":59,"q":"Bolanning maktabda ta’lim olishga tayyorgarligi qanday xususiyatda ifodalanadi.","o":["Bola xissiyot va irodasi rivojlanishidagi ma’lum darajaning shakllanganligi va irodasi rivojlanishidagi ma’lum darajaning shakllanganligi va shu asosida ixtiyoriy ongli o’sish extiyojining shakllanganligi, o’z xatti-xarakatlarini ixtiyoriy boshkara olishning shakllanganligi;","Birinchi sinf dasturi materiallarini o’zlashtira olish imkoniyatini beradigan tashki dunyo xakidagi tasavvur va bilimlar tizimining shakllanganligida;","Shaxsning bilish faoliyati va turli psixik sifatlarini o’sishi uchun zarur bo’lgan bilim va ko’nikmalar xajmining bolada shakllanganlik ifodalashda.","Bilish faoliyati va ta’lim - tarbiya jarayonida va ijtimoiy muxitda taklid kila olishida"]},{"id":"taraqqiyot_59","s":"taraqqiyot","n":60,"q":"Uch yoshdagi krizis (inkirozi) qanday xatti - harakatlarda ifodalanadi.","o":["O’zini.o’zgalardan farqlay (ajrata) olish, o’z imkoniyatlarini tushunish, mustaqilliqqa intilish, o’z istaklarini katta yoshdagi odamlar hohish istagiga qarama-qarshi qo’yish va kattalarni bolaga munosabatida eski tipdagi munosabatini saqlab qolishi;","Bola o’zining xulkiy xatti-xarakatlarida nima yaxshi-yu, nima yomon degan tasavvurga moslay boshlashi, bola xarakat ida motivlar ko’rashishi kelib chikishi, xulkiy normalarga mos ravishda kabul kila olishning shakllanishi;","Bola o’z xatti - xarakatlarini nazorat kila oladi, o’zini va tengdoshlarining yutuqlarini tushuna boshlaydi, muvaffaqiyatsizlikka uchraganda qaysarlik qiladi, bu shuning shu yoshiga xos jismoniy talabidan kelib chiqadi.","Bolaning shaxsiy va individual xususiyatlaridan kelib chiqadi, o’z xatti - xarakatlarini to’g’ri baxola olmaydi"]},{"id":"taraqqiyot_60","s":"taraqqiyot","n":61,"q":"Kichik maktab yoshidagi bolalarning psixik rivojlanishida ta’limning roli kaysi javobda berilgan.","o":["Kichik maktab o’kuvchilarda jamoa shaklidagi mulokot va faoliyatining shakllanishi va bilimga bo’lgan kizikishning rivojlanishi;","Ko’zatuvchanlik, ixtiyoriy diqqat, esda olib qolish usullari, ijodiy hayol, mavxum tafakkurini shakllanishi;","Bilish jarayonini rivojlanishi, ta’lim olishdagi muammolarni yechish imkoniyatini beradigan tafakkur jarayonining shakllanishi.","Kichik maktab yoshidagi bolalarda amaliy ko’nikmalar va malakalar va faoliyat tizimining rivojlanishi"]},{"id":"taraqqiyot_61","s":"taraqqiyot","n":62,"q":"Kichik maktab yoshidagi o’quvchi mexnatining psixologik xususiyatlari ko’rsatilgan javobni aniqlang.","o":["O’z-o’ziga xizmat qilish va o’zini nazorat qilishning dastlabki, elementar ko’rinishini shakllantiradi.","Mehnat bu davrdagi asosiy yetakchi faoliyat hisoblanadi;","Mehnat kasbga hos asosiy malaka va ko’nikmalarini shakllantiradi, mexnatsevarlikni tarbiyalaydi.","Kichik maktab yoshidagi o’quvchilarda axloqiy hislarni shakllantiradi, mexnatsevarlikni tarbiyalaydi"]},{"id":"taraqqiyot_62","s":"taraqqiyot","n":63,"q":"Kichik maktab yoshida vujudga keladigan yangi o’zgarishlar nimalardan iborat.","o":["Qiziqishlari yo’nalishning turlichaligi va maxsus qobiliyatlarning yuzaga kelishi;","Erkinlik, refleksiya va katta bo’lganligini his etish;","Erkinlik, tanqidiylik, o’z fikrlarining xaqqoniyligi asoslab bera olish.","Hatti harakat va o’z ichki rejasida o’z xarakatini xaqqoniy asoslab bera olish"]},{"id":"taraqqiyot_63","s":"taraqqiyot","n":64,"q":"Kichik maktab o’quvchilarining taraqqiyoti nimalardan iborat?","o":["Axloq normalari va xulq - atvor qoidalarini egallaydi, bolaning o’z-o’zini anglashi va o’z-o’ziga baxo berishi kattalar baxosiga bog’lik bo’lib, anik vaziyatli xarakterga ega bo’ladi;","O’z-o’zini tarbiyalash elementlari yuzaga keladi; mustaqilikka erishishga intilish, o’zining shaxsiy hissiyotlarini bilish extiyojlari paydo bo’ladi;","O’zini tevarak atrofdagi olamdan ayrib qo’ygan xolda o’z \"men\"ligini anglashi, shaxsiy xulq - atvori yuzaga kelib, uni o’z motivlariga buysundiradi;","Bolada men konsepsiyasini paydo bo’lishi va aniq vaziyatni xarakterlay olishi"]},{"id":"taraqqiyot_64","s":"taraqqiyot","n":65,"q":"Kichik maktab yoshida yetakchi faoliyat kaysi bir javobda ko’rsatilgan?","o":["O’qish faoliyati;","Predmetli faoliyat;","O’yin va mexnat faoliyati;","Taqlidchanlik faoliyati"]},{"id":"taraqqiyot_65","s":"taraqqiyot","n":66,"q":"Kichik maktab o’quvchilarning kadrli katta odamlar (o’kituvchi va ota-onalar) va o’z tengqurlari bilan bo’ladigan munosabatlari hususiyati nimalardan iborat?","o":["Bunda gap shundaki, kattalar bola uchun obru tariqasida kelsa, tengqurlari guruxi muxim axamiyatga ega bo’lgan referent gurux tariqasida keladi;","Bunda gap shundaki, sinfda jipslashgan jamoa yuzaga kelib, kattalar esa ma’naviy xakamlik rolida keladi;","Bunda gap shundaki, tengqurlar guruxi kichik maktab o’quvchilari uchun yakka referent gurux bo’lib xisoblansa, kattalar bunday xususiyatga ega ema","Bunda gap shundaki o’z guruxiga axamiyatli bo’lgan tasodifiy faoliyatni yuzaga kelishi"]},{"id":"taraqqiyot_66","s":"taraqqiyot","n":67,"q":"Shaxsning o’smirlik yoshiga o’tishda yuzaga keladigan asosiy qayta-shakllanishi nimalardan iborat?","o":["Mustakillikka intilishi, tevarak-atrofdagilarga nisbatan tankidiy munosabatlarda bo’lishida, negativizm, janjallik xolatlari bo’lishidadir;","Bunda gap shundaki, bolaning tasavvurlari o’z bolaligi xakida emas, balki o’zining katta bo’lganligi his etishi, katta bo’lishi va o’zini katta deb xisoblashga intiladi;","O’ziga karashida, o’zini \"parvarish\" kilishida, o’zini bola deb xisoblashlarini istamasligida, o’z imkoniyatlariga yuqori baxo berishidadir.","Bunda gap shundaki o’z - o’ziga e’tibor berish va o’z - o’ziga yuqori baho berish"]},{"id":"taraqqiyot_67","s":"taraqqiyot","n":68,"q":"O’smirlar bilan kattalar o’rtasidagi nizolarning kelib chikish sabablari nimada aks etadi?","o":["Kattalarda o’smirlarga nisbatan bo’ladigan munosabatlar kichkina bolaga bo’lgan munosabatdek saklanib kolishida;","O’smirning moddiy tomondan kattalarga butunlay bog’lik bo’lib turishida;","Ota-onalarning o’smirlarni \"kattalashish\" darajasini ogir kechinishlaridadir;","Bu yoshdagi o’smirlarda o’tish davrining ogir kechishi"]},{"id":"taraqqiyot_68","s":"taraqqiyot","n":69,"q":"O’smirlik yoshida o’zaro munosabatlarning xususiyatlari va \"tanglik\" davring kechishi nima bilan aniqlangan?","o":["O’smirning ijtimoiy mavkei kattalar olamga o’tishi bilan;","O’smir organizmida anatom - fiziologik o’zgarishlarning xarakteri bilan;","O’smirda o’kish motivlarining asta - sekin tarkib topishi bilan;","O’smirda motivatsion faoliyatning tarkib topishi"]},{"id":"taraqqiyot_69","s":"taraqqiyot","n":70,"q":"O’qish faoliyati motivlari nimalardan iborat?","o":["Keng ijtimoiy motivlar bilan shaxsiy bilish motivlari, muvaffakiyatga erishish, o’z qadr-qimmatini himoya qilish bilan bog’lik bo’lgan shaxsiy motivlarning murakkab tuzilishida;","Keng ijtimoiy motivlar bilan ko’shilib ketgan shaxsiy motivlarning asosiy o’rnini egallashidan;","Tengkurlarning eng kichik referent guruxi va kattalarni tushunish bilan bog’lik turli motivatsiyalar murakkabligi birligidan iboratdir.","Turli xil guruxlarda keng bir-biriga ko’shilib ketgan shaxsiy motivlarning murakkab tuzilishi"]},{"id":"taraqqiyot_70","s":"taraqqiyot","n":71,"q":"O’smirlar taraqqiyotidagi ijtimoiy vaziyatlarning asosiy o’zgarishlari nimalardan iborat?","o":["O’smir va tengkurlari jamoasida o’z o’rnini egallashga intiladi;","Tengkurlar jamoasi o’smir uchun yangi rolni bajaradi;","O’smir kupincha karshilik ko’rsatishga moyil bo’ladi.","O’smirlarda boshkalarga nisbatan o’z \"men\"ini yukoriga ko’yish"]},{"id":"taraqqiyot_71","s":"taraqqiyot","n":72,"q":"O’smirlarda o’z-o’zini anglashning rivojlanish xususiyatlari nimalardan iborat?","o":["O’smirlar shaxsida egotsentrik (ichki) yo’nalishlar borgan sari kuchayib, o’z - o’zini ko’prok parvarish qila boradi;","O’smirlar emansipatsiya reaksiyasi yuzaga kelib, tevarak - atrofdagilarning fikrlarini yukori darajada his etish bilan qo’shilib ketadi;","O’smirlarda o’zining ichki olamiga bo’lgan kizikishlar pasayib, o’smirlik davri oxirlariga borib uning o’rnini tengkurlarining referent guruxiga bo’lgan kizikishlar egallaydi.","O’smirlarda ichki va tashki ta’sirlarga berilishi va borgan sari boshkalarga kizikishi ortishi bilan belgilanadi"]},{"id":"taraqqiyot_72","s":"taraqqiyot","n":73,"q":"Ijtimoiy - psixologik xolat bo’lgan o’spirinlik kanday ifodalanadi.","o":["Bu-o’spirinning kattalar jamoasining to’lik a’zosi bo’lishga tayyorligini sub’ektiv boshdan kechirishi sifatida kattalik hissining vujudga kelish davri bo’lib, bu xis mustakillikka intilishida namoyon bo’ladi.","O’spirin o’z xulk - atvorida amal kiladigan axlokiy prinsiplar, e’tikod, tushuncha va tasavvurlarning tez - sur’atlar bilan shakllanish davridir;","Bu o’spirinning fuqaro sifatida tarkib topishi, davri, uning ijtimoiy xayotga faol qo’shilishi, fuqaro va vatanparvar sifatida uning ma’naviy xislatlarining shakllanishi davridir;","O’spirinda anotomik fiziologik va funksional o’zgarishlar rivojlanishi davridir"]},{"id":"taraqqiyot_73","s":"taraqqiyot","n":74,"q":"O’spirinlik davrida vujudga keladigan yangi xususiyatlar nimalardan iborat.","o":["Ularning o’kishga ongli munosabati sadi; bu yosh davri boshdan kechiriladigan xis-tuyg’ularning boyligi va turli-tumanligi bilan boshqalardan farq qiladi, hayotiy maqsad, baxt, burch, sevgi kabi falsafiy - axloqiy muammolarga qiziqish ortadi; o’z - o’zini anglash xam sifat jixatdan o’zgacha xarakter kasb eta boshlaydi;","Voqelikning ta’siri ostida shakllanadigan va o’spirin o’z xulk- atvorida amal kila boshlaydigan axloqiy tushunchalar, tasavvurlar, e’tiqod, prinsiplar tarkib topadi; e’tikod va dunyokarash bilan bir katorda o’spirinda axloqiy ideallar xam vujudga keladi;","Yuqori sinf o’quvchilarining o’kuv fanlariga tanlab munosabatda bo’lishi; bu yoshda yigit va qizlar fanning muayyan soxasiga barkaror kizikishlarini aniklaydilar; bunday kizikish shaxsning kasbiy yo’nalishining shakllanishiga olib keladi va kasb tanlashni belgilaydi.","O’spirinlik davrida o’z-o’ziga yukori baxo berib mustakillikka intilib va o’zini kattalarday his etish istagining namoyon bo’lishi"]},{"id":"taraqqiyot_74","s":"taraqqiyot","n":75,"q":"O’spirinlarning kasb tanlash muammosi va o’z-o’zini aniklash kanday namoyon bo’ladi.","o":["Maktabni bitiruvchilarning ko’pchiligi u yoki bu darajada o’zlarining kelajaklarini belgilab boradilar. Lekin ulardan ayrimlari o’z xayotiy yullarini aniklay olmaydilar. kasbiy o’z-o’zini aniklay olmaslik esa murakkab ichki nizolar, tanlagan kasbidan ko’ngli kolish kabilar bilan bog’lik jiddiy kechinmalarga olib kelishi mumkin","Kasb tanlash shaxsiy talabchanlikning muayyan darajasini aks ettiradi. U esa ob’ektiv imkoniyatlarini va kobiliyatlarni baxolashni o’z ichiga oladi.Bundan tashkari unga ko’pincha sub’ektiv tomonidan anglanilmaydigan kasbga ko’yiladigan talablar darajasi xam ta’sir etadi.","Qizikishlarni yukligi sababli yukori sinf o’kuvchisi kasb tanlashini orqaga suradi. Bu kechikish ko’pincha umumiy balog’atga yetmaganlik, o’spirinlar xulk - avtori va ijtimoiy orientatsiyalarining infantilligi bilan birga kechadi.","Kasbiy o’z - o’zini aniklash esa barkaror \"Men\" obrazi va kattalikning muxim tarkibiy kismlaridan biridir.","Kasb tanlashda ijtimoiy muxitning ta’siri va bu orkali o’zidagi individual psixologik qobiliyatni baxolashni o’z ichiga oladi"]},{"id":"taraqqiyot_75","s":"taraqqiyot","n":76,"q":"O’spirinlik davrida o’z - o’zining anglashning xususiyatlari nimalardan iborat.","o":["Yukori sinf o’kuvchilarining o’z-o’zini anglashi sifat jixatdan tamoman boshkacha xarakterga ega o’z-o’zini anglash shaxsning axlokiy psixologik sifatlarini baxolash va anglash extiyojri bilan boglangan;","O’spirinlik davrida o’ziga, o’z shaxsining sifatlariga kizikish, o’zini boshkalar bilan taqqoslash, o’zini baxolash o’z hissiyot va kechinmalarini tushunib olish extiyoji tarkib topadi;","Abstrakt-mantikiy tafakkurning rivojlanishi nafakat yangi akliy sifatlarning, balki yangi extiyojlarning paydo bo’lishiga xam olib keladi.","O’spirinlarda o’ziga kizikish, o’zini boshkalar bilan takkoslash vujudga keladi.","Tafakkurning rivojlanishida intellektual rivojlanish va bu davrda xilma-xil extiyojlarning paydo bo’lishiga olib keladi"]},{"id":"taraqqiyot_76","s":"taraqqiyot","n":77,"q":"«Mеn» оbrazi хaqida butun tasavvur qaysi yosh davrida vujudga kеladi?","o":["Yasli yoshida","Chakalоklik davrida","Kichik maktab yoshida","O`spirin yosh davrida"]},{"id":"taraqqiyot_77","s":"taraqqiyot","n":78,"q":"0-1yoshdagi bоlalardagi еtakchi faоliyat nimaga yo`naltirilgan","o":["Ulg`ayish","Sеnsоr","Sеnsоmatоr rivоjlanishiga","Psiхika"]},{"id":"taraqqiyot_78","s":"taraqqiyot","n":79,"q":"1-3 yoshgacha bоlaning sоtsiоl hоlati nima?","o":["Оila,yasli","Оila","Yasli","Maktab"]},{"id":"taraqqiyot_79","s":"taraqqiyot","n":80,"q":"5-6 yoshli bоlalarning psiхik rivоjlanishi nima bilan хaraktеrlanadi?","o":["Maktabga tayyorgarlik","Maqsadi faоliyati","Muоmalasi","Psiхikasi"]},{"id":"taraqqiyot_80","s":"taraqqiyot","n":81,"q":"6-7 yoshgacha bo`lgan bоlaning suyaklari qanday bo`ladi?","o":["Tоgaysimоn","Yirik","Kichik kattik","Yumshоk"]},{"id":"taraqqiyot_81","s":"taraqqiyot","n":82,"q":"Bilim, malaka, ko’nikmalar оlishga qaratilgan o`quvchining faоliyati?","o":["Mulоqat","Tarbiya","Bilim bеrish","Rivоjlanishi"]},{"id":"taraqqiyot_82","s":"taraqqiyot","n":83,"q":"Bilimlarning o`zlashtirilib,amaliyotda qo`llanilishi nima?","o":["Malaka","Ko`nikma","Bilim","Dunyoqarash"]},{"id":"taraqqiyot_83","s":"taraqqiyot","n":84,"q":"Bir хil mashqlarni еchish, tеkshirish ijоdiy faоliyat jarayonining tushunchalar tanlash va qo`llash asоsida bilimlarni egallash o`qitishning qaysi mеtоdi?","o":["Dars","Muammоli","Prоgrammali","O`qitish"]},{"id":"taraqqiyot_84","s":"taraqqiyot","n":85,"q":"Biоlоgik jiхatdan o`spirin yoshi qanday rivоjlanishi tugallanish davri dеyiladi?","o":["Jismоniy","Biоlоgik","Psiхik","Fiziоlоgik"]},{"id":"taraqqiyot_85","s":"taraqqiyot","n":86,"q":"Bоg`cha yoshidagi bоlalarda qanday оdatlar ko`p uchraydi?","o":["Uyatchanlik","Bоtirlik","Jasurlik","Qo`rqоqlik"]},{"id":"taraqqiyot_86","s":"taraqqiyot","n":87,"q":"Bоg`cha yoshidagi bоlalarning еtakchi faоliyati?","o":["O`yin","Хissiy mulоqat","Mulоqat o`qish","Mеhnat"]},{"id":"taraqqiyot_87","s":"taraqqiyot","n":88,"q":"Bоg`cha yoshidagi bоlaning ijtimоiy хоlati?","o":["Bоg`cha","Maktab","Jamоa","Ko`cha"]},{"id":"taraqqiyot_88","s":"taraqqiyot","n":89,"q":"Bоg`cha yoshidagi bоlaning jismоniy jiхatdan o`sishiga qaysi faоliyat to`g`ri ta’sir qiladi?","o":["O`yin","Mеhnat","O`qish","Mulоqat"]},{"id":"taraqqiyot_89","s":"taraqqiyot","n":90,"q":"Bоg`cha yoshidagi bоlaning o`yinda aktiv ishtirоk etishiga nima yordam bеradi?","o":["Mоtiv хulq-atvоrni bоshqarish","Maqsad","Faоliyat","Ishоnch"]},{"id":"taraqqiyot_90","s":"taraqqiyot","n":91,"q":"Bоg’cha yoshida qaysi faоliyat еtakchi bo`ladi?","o":["O`yin","Хissiy mulоqat","O`qish","Mехnat"]},{"id":"taraqqiyot_91","s":"taraqqiyot","n":92,"q":"Bоgcha yoshidagi davrda asоsan tafakkurning qaysi turi mavjud?","o":["Ko’rgazmali-хarakatli","Tankidiy","Ijоdiy","Aktiv"]},{"id":"taraqqiyot_92","s":"taraqqiyot","n":93,"q":"Bоla jismоniy rivоjlanishining tеzlashishi nima dеb ataladi?","o":["Aksеlеratsiya","Rivоjlanish shakllanish","O`sish","Ulg`ayish"]},{"id":"taraqqiyot_93","s":"taraqqiyot","n":94,"q":"Bоla maktabga bоrishi bilan qanday faоliyat turlari bilan shug`ullanadi?","o":["Mulоqоt","O`yin","Mеhnat","Faоliyat"]},{"id":"taraqqiyot_94","s":"taraqqiyot","n":95,"q":"Bоla psiхik rivоjlanishiga nima ta’sir qiladi?","o":["Ijtimоiy muхit","O`yin","Mеhnat","Maqsad"]},{"id":"taraqqiyot_95","s":"taraqqiyot","n":96,"q":"Bоla psiхikasi rivоjlanishiga ta’sir qiluvchi faоliyat nima dеyiladi?","o":["Еtakchi faоliyat","O`yin","O`qish","Mеhnat"]},{"id":"taraqqiyot_96","s":"taraqqiyot","n":97,"q":"Bоlalar psiхоlоgiyasi, o`smirlar psiхоlоgiyasi, o`spirinlar psiхоlоgiyasi, kеksalar psiхоlоgiyasi, psiхоlоgiya fanining qaysi tarmоkgi bo`limlari?","o":["Taraqqiyot psiхоlоgiyasi","Pеd psiхоlоgiya","Psiхоlоgiya","Ijtimoiy psixologiy"]},{"id":"taraqqiyot_97","s":"taraqqiyot","n":98,"q":"Bоlalarda bilim bоrligi, yo`qligini qaysi хususiyat ko`rsatadi?","o":["Qоbiliyat","Хaraktеr","Qiziqish","Eхtiyoj"]},{"id":"taraqqiyot_98","s":"taraqqiyot","n":99,"q":"Bоlalarda kachоn mavхum tafakkur rivоjlanadi?","o":["Maktab yoshida","Bоgchada","Yasli yoshida","O`spirin"]},{"id":"taraqqiyot_99","s":"taraqqiyot","n":100,"q":"Bоlalarda nima оrqali idrоk rivоjlantiriladi?","o":["Qiziqish","diqqat","Kuzatish","Maqsad"]},{"id":"taraqqiyot_100","s":"taraqqiyot","n":101,"q":"Bоlalarda nutqning qaysi turi uchraydi?","o":["Mоnоlоgik","Dialоgik","Tashki","Egоtsеntrik"]},{"id":"taraqqiyot_101","s":"taraqqiyot","n":102,"q":"Bоlalarda qanday tеmpеramеnt tiplari mavjud?","o":["Ekstrоvеrt","Intrоvеrt","Хоlеrk","Sangivinik"]},{"id":"taraqqiyot_102","s":"taraqqiyot","n":103,"q":"Bоlalarning charchashiga nima sabab bo`ladi?","o":["Kislоrоd еtishmasligi","Mеhnat","O`yin","Chanqash"]},{"id":"taraqqiyot_103","s":"taraqqiyot","n":104,"q":"Emizikli yosh davrida eng kuchli хissiy ko`zg`atuvchi?","o":["Katta оdam","Ko`g`irchоq","O`yinchоq","Qiziqish"]},{"id":"taraqqiyot_104","s":"taraqqiyot","n":105,"q":"Ijtimоiy tariхiy munоsabatlar majmui nima?","o":["Shaхs","Individ","Insоn","Оdam"]},{"id":"taraqqiyot_105","s":"taraqqiyot","n":106,"q":"Ijоdiy tafakkur bоlalarda qaysi psiхik jarayon turlari bilan birgalikda rivоjlanadi?","o":["Хоtira","Tasavvur","Diqqat","Хayol"]},{"id":"taraqqiyot_106","s":"taraqqiyot","n":107,"q":"Individual rivоjlanish hamda mоddalar almashinishi va qоbiliyatlarning avlоddan–avlоdga o`tishi nima?","o":["Irsiyat","O`sish","Tarbiya","Muхit"]},{"id":"taraqqiyot_107","s":"taraqqiyot","n":108,"q":"Kichik maktab yoshida tafakkurning qaysi shakli ko`prоq rivоjlangan?","o":["Tushuncha","Umumiy","Хulоsa","Hukm"]},{"id":"taraqqiyot_108","s":"taraqqiyot","n":109,"q":"Maktabgacha yoshdagi bоla psiхikasi qоnuniyatlarini qaysi fan o`rganadi?","o":["Bоlalar psiхоlоgiyasi","O`smir psiхоlоgiyasi","Yosh psiхоlоgiyasi","Pеdagоgik psiхоlоgiya"]},{"id":"taraqqiyot_109","s":"taraqqiyot","n":110,"q":"Maqsadga yo`nalganlik asоsida qilingan pеdagоgik jarayon sifatida shaхs shakllanishi psiхоlоgik хususiyatlarini qaysi fan o`rganadi?","o":["Tarbiya psiхоlоgiyasi","Pеdagоgika","Estеtika","Ta’lim psiхоlоgiya"]},{"id":"taraqqiyot_110","s":"taraqqiyot","n":111,"q":"Mеhnat qilishga nima undaydi?","o":["Mоtiv","Eхtiyoj","Qiziqish","Maqsad"]},{"id":"taraqqiyot_111","s":"taraqqiyot","n":112,"q":"Nеcha оylik bоlalarda taklid kilish хarakatlari paydо bo`ladi?","o":["2 yoshli","1 yoshli","6-7оylik","3 оylik"]},{"id":"taraqqiyot_112","s":"taraqqiyot","n":113,"q":"Nеcha оylik bоlani nutqni tushunishga o’rgatish lоzim?","o":["5-6 оylik","1 оylik","2 оylik","3 оylik"]},{"id":"taraqqiyot_113","s":"taraqqiyot","n":114,"q":"O`qitish faоliyatini tashkil qiladigan va bоshqaradigan o`qituvchining pеdagоgik faоliyati?","o":["Bilim bеrish","O`rganish","O`qish","Pеdagоgik"]},{"id":"taraqqiyot_114","s":"taraqqiyot","n":115,"q":"O`qitish, tarbiyalash shaхs rivоjlanishining qaysi оmillariga kiradi?","o":["Ta’lim","Ijtimоiy","Biоlоgik","Muхit"]},{"id":"taraqqiyot_115","s":"taraqqiyot","n":116,"q":"O`qituvchi raхbarligida bilim malaka va ko`nikmalar оlishga qaratilgan sistеmali maqsadni ko`zlab tashkil qilingan jarayon?","o":["O`qitish","Ta’lim","Tarbiya","Faоliyat"]},{"id":"taraqqiyot_116","s":"taraqqiyot","n":117,"q":"O`quvchining bilim, malaka va ko`nikmalar оlishga qaratilgan jarayoni?","o":["Fikrlash","Izlanish","O`rganish","Bilim"]},{"id":"taraqqiyot_117","s":"taraqqiyot","n":118,"q":"O`smir yoshi maktabning nеchanchi sinfiga to’g’ri kеladi?","o":["5-8","1-4","4-5","9"]},{"id":"taraqqiyot_118","s":"taraqqiyot","n":119,"q":"O`smir yoshida diqqat qanday rivоjlanadi?","o":["Aktivlashadi","Iхtiyoriylashadi","Passivlashadi","Bo`ziladi"]},{"id":"taraqqiyot_119","s":"taraqqiyot","n":120,"q":"O`smir yoshida еtakchi faоliyat turi qaysi?","o":["Tеngdоshlar bilan mulоqat","Хissiy mulоkat","O`yin","ijtimоiy fоydali mехnat"]},{"id":"taraqqiyot_120","s":"taraqqiyot","n":121,"q":"O`spirin yoshida dunyokarash shakllanishi asоsida nima yotadi?","o":["Eхtiyoj","Maqsad","Bilim","Mоtiv"]},{"id":"taraqqiyot_121","s":"taraqqiyot","n":122,"q":"O`spirin yoshida shaхs shakllanishining muхim bоsqichi nima?","o":["O’z – o`zini anglash","shakllanishi","Rivоjlanishi","O`zini sеvish"]},{"id":"taraqqiyot_122","s":"taraqqiyot","n":123,"q":"O`spirin yoshida tafakkurning qaysi turi rivоjlanadi?","o":["Tanqidiy","Ijоdiy","Оpеrativ","Хarakatli"]},{"id":"taraqqiyot_123","s":"taraqqiyot","n":124,"q":"O`spirin yoshidan kеyingi jismоniy rivоjlanishi kimlarga хоs qоlibda bo`lib o’tadi?","o":["O`spirinlarga","Bоlalarga","O`smirlarga","Kеksalarga"]},{"id":"taraqqiyot_124","s":"taraqqiyot","n":125,"q":"Differentsial psixologiya qachondan boshlab mustaqil fan sifatida rivojlana boshlagan?","o":["XIX asrning oxiri","XX asrning boshi","XIX asrning boshi","XX asrning o’rtasi"]},{"id":"taraqqiyot_125","s":"taraqqiyot","n":126,"q":"Differentsial psixologiya atamasi kim tomonidan fanga kiritilgan?","o":["V. Shtern Galton.","Ayzenk.","Kettel.","A.Bine"]},{"id":"taraqqiyot_126","s":"taraqqiyot","n":127,"q":"Differentsial psixologiyaning predmeti nima?","o":["Individlar va guruhlararo psixologik tafovutlar","Odam va qayvon psixikasi o’rtasidagi tafovutlar.","Erkak va ayolar psixologiyasi.","Turli yosh davrlari o’rtasidagi farqlar"]},{"id":"taraqqiyot_127","s":"taraqqiyot","n":128,"q":"Differentsial psixofiziologiya tushunchasi kim tomonidan fanga kiritilgan?","o":["Nebilitsin.N.D.–1963y","Teplov.B.M.–1956y","Pavlov.I.P.–1905y","Galton.F.–1876y"]},{"id":"taraqqiyot_128","s":"taraqqiyot","n":129,"q":"Differentsial psixofiziologiya qanday fan?","o":["Kishilar o’rtasidagi individual psixofiziologik tafovutlarni o’rganadi.","Psixologiya va fiziologiya orasidagi soha.","Asab tizimi xususiyatlarini o’rganadi.","Fiziologik jarayonlarni o’rganuvchi fan"]},{"id":"taraqqiyot_129","s":"taraqqiyot","n":130,"q":"Differentsial psixologiya qaysi psixologiya sohasi negizida tashkil topgan?","o":["Psixodiagnostika.","Eksperimental psixologiya.","Umumiy psixologiya.","Yosh psixologiyasi"]},{"id":"taraqqiyot_130","s":"taraqqiyot","n":131,"q":"Differentsial psixologiya psixologiyaning qanday sohasi?","o":["Nazariy–amaliy","Tadbiqiy.","Diagnostik.","Tadqiqotchilik"]},{"id":"taraqqiyot_131","s":"taraqqiyot","n":132,"q":"Quyidagi tushunchalarning qaysi biri odamlar ruqiyatini o’rganuvchi degan ma’noni anglatadi?","o":["Psixognostika.","Psixoanaliz.","Psixoterapiya.","Psixotexnika"]},{"id":"taraqqiyot_132","s":"taraqqiyot","n":133,"q":"F.Galton individual xususiyatlarni o’rganishda qaysi metoddan foydalanishni ilgari suradi?","o":["Matematik–statistik va test.","Laboratoriya tajribasi.","Anketa va test.","Biografiya."]},{"id":"taraqqiyot_133","s":"taraqqiyot","n":134,"q":"“Individual farqlar psixologiyasi haqida” kitobining muallifi kim?","o":["D.J.Gilford.","L. Tyorstin.","V. Shtern.","A. Bine"]},{"id":"taraqqiyot_134","s":"taraqqiyot","n":135,"q":"Egizaklar metodining asoschisi kim?","o":["A.Gezell","R.Zazzo.","F.Galton.","A.Anastazi"]},{"id":"taraqqiyot_135","s":"taraqqiyot","n":136,"q":"Egizaklar metodining maqsad va vazifasi nima?","o":["Individual farqlarning vujudga kelishida irsiyat va muhitning rolini aniqlash","Egizaklarni taqqoslab o’rganish.","Egizaklar ruxiyatidagi o’xshash va farq qiluvchi tomonlarini aniqlash.","Individual psixologik xususiyatlar tabiatini o’rganish"]},{"id":"taraqqiyot_136","s":"taraqqiyot","n":136,"q":"Ikkita alohida tuxum hujayradan shakllangan egizaklar qanday nomlanadi?","o":["Sibelor","Monozigot.","Dizigot.","Syam egizaklari."]},{"id":"taraqqiyot_137","s":"taraqqiyot","n":137,"q":"Juft egizaklar metodini kim tomonidan taklif qilingan?","o":["R.Zazzo.","F.Galton.","A.Gezell.","M.Juyel–Nilson"]},{"id":"taraqqiyot_138","s":"taraqqiyot","n":138,"q":"Genotip va fenotip tushunchalari kim tomonidan qachon fanga kiritilgan?","o":["B. Iogannsen – 1903 y","V. Shtern–1900 y","R. Zazzo–1960 y","A. F. Lazurskiy–1910y"]},{"id":"taraqqiyot_139","s":"taraqqiyot","n":139,"q":"Dastlabki aqliy testlar qanday maqsadda qo’llangan?","o":["Aqliy jiqatdan orqada qolgan bolalarni aniqlash","Bolalarning aqliy rivojlanishini o’rganish.","Tafakkurning rivojlanish darajasini aniqlash.","Qobiliyatlarni o’rganish."]},{"id":"taraqqiyot_140","s":"taraqqiyot","n":140,"q":"Birinchi aqliy testlarning mualliflari kim bo’lgan?","o":["Bine–Simon.","Ayzenk-Rorshax.","Kettel–Gilford.","Spirmen–Yoyoretan"]},{"id":"taraqqiyot_141","s":"taraqqiyot","n":141,"q":"Muhit va genotip ta’siri qisoblangan belgilar yig’indisi?","o":["Fenotip.","Irsiyat.","Genotip.","O’zgaruvchanlik"]},{"id":"taraqqiyot_142","s":"taraqqiyot","n":142,"q":"Genotipik xususiyatlari juda o’xshash bo’lgan kishilar, bu:","o":["Monozigot egizaklar","Ota–ona va bolalar","Aka – ukalar","Opa – singillar"]},{"id":"taraqqiyot_143","s":"taraqqiyot","n":143,"q":"Individual psixologik farqlarning kelib chiqishiga kuchli ta’sir etuvchi omil–bu?","o":["Ta’lim – tarbiya","O’zaro ta’sir","Shaxsiy faollik","Biologik sabablar"]},{"id":"taraqqiyot_144","s":"taraqqiyot","n":144,"q":"Individual xususiyatlarni tanadagi suyuqliklarga boqlab tushuntiruvchi ta’limot qanday nomlanadi?","o":["Gumoral nazariya","Morfologik nazariya.","Somatik nazariya.","Psixologik nazariya"]},{"id":"taraqqiyot_145","s":"taraqqiyot","n":145,"q":"Individual psixologik xususiyatlar odam tanasidagi suyuqliklar nisbatiga bog’liq degan fikrning muallifi kim?","o":["Gippokrat.","Suqrot.","Galen.","Lesgaft"]},{"id":"taraqqiyot_146","s":"taraqqiyot","n":146,"q":"Krechmer tomonidan ilgari surilgan tiplar qaysi javobda o’z aksini topgan?","o":["Astenik. Atletik, piknik.","Ektomorf, metomorf, endomorf.","Somatotonik, visseretonik, serepretonik.","Sangvinik, flegmatik, melanxolik."]},{"id":"taraqqiyot_147","s":"taraqqiyot","n":147,"q":"I.P.Pavlov tomonidan ajratib ko’rsatilgan asab tizimining xususiyatlari qaysi javobda ko’rsatilgan?","o":["Asab tizimining kuchi, harakatchanligi, muvozanati","Asab tizimining dinamikligi, labilligi","Asab tizimining dinamikligi, plastikligi.","Asab tizimi jarayonlarining muvozanat kuchi."]},{"id":"taraqqiyot_148","s":"taraqqiyot","n":148,"q":"Qo’zg’alish va tormozlanish jarayonlarining tengligi qanday ataladiq","o":["Muvozanati","Kuchi.","Tengligi.","Harakatchanligi"]},{"id":"taraqqiyot_149","s":"taraqqiyot","n":149,"q":"N.D.Nebilitsin tomonidan aniqlangan asab tizimi xususiyatlari qaysi?","o":["Dinamiklik.","Kuchi.","Labillik.","Muvozanat"]},{"id":"taraqqiyot_150","s":"taraqqiyot","n":150,"q":"Quyidagi javoblarning qaysi birida gumoral nazariya namoyondalari ko’rsatilgan?","o":["Gippokrat, Gelen, Kant, Lesgaft","I.P.Pavlov, I.M.Sechenov.","V.M.Teplov, V.D.Nebilitsin.","P.K.Anoxin, V.M.Rusalov"]},{"id":"umumiy_1","s":"umumiy","n":1,"q":"Ixtiyoriydan keyingi diqqat boshqacha qanday ataladi?","o":["muvofiqlashgan","majburiy","ixtiyoriy","ixtiyorsiz"]},{"id":"umumiy_2","s":"umumiy","n":2,"q":"Diqqatning barqarorligi uchun bajarilayotgan faoliyatning nimasi katta hamiyatga ega?","o":["aktivligi","idroki","natijasi","faoliyat tezligi"]},{"id":"umumiy_3","s":"umumiy","n":3,"q":"Ta’m bilish sezgisida diqqatning tebranish davomiyligi qancha?","o":["1.5-2.5 sekund","10sekund","3-12sekundgacha","1 sekund"]},{"id":"umumiy_4","s":"umumiy","n":4,"q":"Diqqatning bir vaqtning o`zida bir nechta ishga qaratilishi xususiyati?","o":["bo`linishi","tebranishi","ko`chish","hajmi"]},{"id":"umumiy_5","s":"umumiy","n":5,"q":"Diqqatning bir faoliyat turidan boshqa faoliyatga tez o`tish xususiyati nima?","o":["ko`chish","taqsimlanish","bo`linishi","hajmi"]},{"id":"umumiy_6","s":"umumiy","n":6,"q":"Ishga nihoyat darajada berilib ketish natijasidagi diqqatning salbiy tomoni?","o":["parishonxotirlik","pastligi","sustligi","aktivligi"]},{"id":"umumiy_7","s":"umumiy","n":7,"q":"So`z belgilari sistemasi nima?","o":["til","tafakkur","diqqat","nutq"]},{"id":"umumiy_8","s":"umumiy","n":8,"q":"Tilning eng muhim funksiyalaridan biri?","o":["yashash vositasi","sezish","nutq","o`qish"]},{"id":"umumiy_9","s":"umumiy","n":9,"q":"Intellektual harakat necha davrdan iborat?","o":["3ta","4ta","10ta","5ta"]},{"id":"umumiy_10","s":"umumiy","n":10,"q":"Odamning intellektual xatti-harakatlari qanday aktlardan tashkil topadi?","o":["intellektual","aql","imon","e`tiqod"]},{"id":"umumiy_11","s":"umumiy","n":11,"q":"Odam hayvondan farqli ravishda o`z harakatlarini nima qilib biladi?","o":["rejalashtiradi","talab qiladi","boshqaradi","bajaradi"]},{"id":"umumiy_12","s":"umumiy","n":12,"q":"So`z belgilari sistemasi sifatida tildan nimada foydalaniladi?","o":["nutq faoliyatida","faoliyatda","sezgida","idrokda"]},{"id":"umumiy_13","s":"umumiy","n":13,"q":"Tilni o`rganuvchi asosiy fan?","o":["lingvistika","fonetika","adabiyot","logika"]},{"id":"umumiy_14","s":"umumiy","n":14,"q":"Nutq bilan bog`liq psixik kasallik?","o":["afaziya","skleroz","gripp","ongsizlik"]},{"id":"umumiy_15","s":"umumiy","n":15,"q":"Nutqni o`zlashtirishgacha bo`lgan davrni qaysi davrlarga bo`lish mumkin?","o":["gu-gulash,gudurlash","gapirish","so`zlash","onglilik"]},{"id":"umumiy_16","s":"umumiy","n":16,"q":"Bola nutqi semantikasi taraqqiyoti kim tomonidan o`rganilgan?","o":["L.S.Vigotskiy","Petrovskiy","Slavina","Leontev"]},{"id":"umumiy_17","s":"umumiy","n":17,"q":"Til qaysi psixik jarayon bilan mahkam bog`langan?","o":["tafakkur","diqqat","idrok","sezgi"]},{"id":"umumiy_18","s":"umumiy","n":18,"q":"Materiyaning sezgi organlarimizga ta`sir qilish natijasi nima?","o":["sezgi","idrok","ong","xayol"]},{"id":"umumiy_19","s":"umumiy","n":19,"q":"Tashqi olamning inson ongiga olib kiradigan kanallar nima?","o":["sezgi a`zolari","quloq","ko`z","nervlar"]},{"id":"umumiy_20","s":"umumiy","n":20,"q":"Analizator nechta qismdan iborat?","o":["3ta","1 ta","2 ta","6ta"]},{"id":"umumiy_21","s":"umumiy","n":21,"q":"Analizatorlar qanday vazifani bajaradi?","o":["analiz va sintez","qabul qilish","uzatish","sezish"]},{"id":"umumiy_22","s":"umumiy","n":22,"q":"Qo`zg`atuvchining ta`siri ostida sezgi organlari sezgirligining o`zgarishi nima deyiladi?","o":["moslashuv","sinesteziya","sensibilizatsiya","sezadi"]},{"id":"umumiy_23","s":"umumiy","n":23,"q":"Analizatorlarning o`zaro munosabatida va mashq qilish natijasida sezgirlikning ko`payishi nima deb ataladi?","o":["sensibilizatsiya","sinesteziya","moslashuv","ko`chish"]},{"id":"umumiy_24","s":"umumiy","n":24,"q":"Qo`zg`atuvchining biror analizatorga ta`siri bilan boshqa analizatorga xos sezgining paydo bo`lishi nima deb ataladi?","o":["sinesteziya","ko`chishi","moslashuv","aks ettirish"]},{"id":"umumiy_25","s":"umumiy","n":25,"q":"Narsa va hodisalarning yaxlit bir obraz sifatida aks etishi nima?","o":["idrok","sezgi","diqqat","xotira"]},{"id":"umumiy_26","s":"umumiy","n":26,"q":"Idrokning asosiy xususiyati?","o":["yaxlitlik","aktivlik","tezligi","tezligi"]},{"id":"umumiy_27","s":"umumiy","n":27,"q":"Idrokning odam psixik hayoti mazmuniga va odam shaxsining xususiyatlariga bog`liqligi nima deyiladi?","o":["appersepsiya","xarakter","akkomadasiya","muhit"]},{"id":"umumiy_28","s":"umumiy","n":28,"q":"Idrok mazmuniga ta`sir qiluvchi muhim omillardan biri?","o":["subekt ko`rsatmasi","aktivligi","nutqi","tafakkur"]},{"id":"umumiy_29","s":"umumiy","n":29,"q":"Idrok mazmuni nima bilan aniqlanadi?","o":["vazifa,motiv","maqsad","ehtiyoj","intilish"]},{"id":"umumiy_30","s":"umumiy","n":30,"q":"Idrokning asosida nerv bog`lanishlarining necha turi yotadi?","o":["2 turi","5 turi","3 turi","1 turi"]},{"id":"umumiy_31","s":"umumiy","n":31,"q":"Idrok nimasiga qarab aniqlanadi?","o":["analizator yetakchilik roliga","aktivligiga","passivligiga","yo`qligi"]},{"id":"umumiy_32","s":"umumiy","n":32,"q":"Biror murakkab faoliyatni muvaffaqiyatli,mustaqil va original bajarishga imkon beradigan qobiliyat sistemasi nima?","o":["talant","iqtidor","qiziqish","qobiliyat"]},{"id":"umumiy_33","s":"umumiy","n":33,"q":"Talantlarning uyg`onishi nimaga bog`liq?","o":["ijtimoiy sharoit","qobiliyat","irsiyatga","genga"]},{"id":"umumiy_34","s":"umumiy","n":34,"q":"Qobiliyat kurtaklari rivojlanayotgan bolalar maktabda qanday sinflarda o`qiydilar?","o":["qtidorli","oddiy","maxsus","yordamchi"]},{"id":"umumiy_35","s":"umumiy","n":35,"q":"Talant rivojlanishi asosida nima yotadi?","o":["iqtidor","sharoit","muhit","qobiliyat"]},{"id":"umumiy_36","s":"umumiy","n":36,"q":"Kuzatish va eksperiment metodi qaysi metodlar turkumiga kiradi?","o":["asosiy","umumiy","yordamchi","xususiy"]},{"id":"umumiy_37","s":"umumiy","n":37,"q":"Suhbat, anketa, hujjatlarni o`rganish metodlari qaysi metodlar turkumiga\nkiradi?","o":["yordamchi metodlar","asosiy","xususiy","umumiy"]},{"id":"umumiy_38","s":"umumiy","n":38,"q":"Temperament ,xarakter, qobiliyat qaysi tipologik xususiyatlarga kiradi?","o":["individual","tipologik","shaxsiy","fiziologik"]},{"id":"umumiy_39","s":"umumiy","n":39,"q":"Umummaqsadlar asosida hamkorlikdagi faoliyat bajaradigan kishilar guruhiga nima deyiladi?","o":["jamoa","guruh","to`da","mahalla"]},{"id":"umumiy_40","s":"umumiy","n":40,"q":"Hayotda gavdalanmaydigan obrazlarni xayolning qaysi turi yaratadi?","o":["fantaziya","ijodiy","tiklovchi","passiv"]},{"id":"umumiy_41","s":"umumiy","n":41,"q":"Tasavvur,fantaziya,orzu,istak xayolning qaysi turiga kiradi?","o":["passiv","ijodiy","aktiv","tiklovchi"]},{"id":"umumiy_42","s":"umumiy","n":42,"q":"Ijodiy va tiklovchi xayol xarakteriga ko`ra qanday?","o":["aktiv","passiv","yashirin","orzu xayol"]},{"id":"umumiy_43","s":"umumiy","n":43,"q":"O`z asosida yozilganlarga muvofiq keladigan obrazlar sistemasini yaratuvchi xayol?","o":["qayta tiklovchi","aktiv","passiv","tiklovchi"]},{"id":"umumiy_44","s":"umumiy","n":44,"q":"Yangi obrazlarni yaratuvchi xayol turi?","o":["ijodiy","aktiv","passiv","orzu"]},{"id":"umumiy_45","s":"umumiy","n":45,"q":"Obrazlarni sintezlashning eng sodda formasi?","o":["agllyusinasiya","affekt","sinesteziya","refleks"]},{"id":"umumiy_46","s":"umumiy","n":46,"q":"Tasavvur formalarini o`zgartirish jihatidan agllyusinatsiyaga yaqin turuvchi hodisa?","o":["giperbolizatsiya","affekt","adaptasiya","sinesteziya"]},{"id":"umumiy_47","s":"umumiy","n":47,"q":"Muvaqqat nerv bog`lanishlarining tutashishi va ularning keyinchalik aktuallashishi?","o":["xotira fiziologik asosi","tafakkur","nutq","miya"]},{"id":"umumiy_48","s":"umumiy","n":48,"q":"Rassom yoki yozuvchi ijodiy faoliyatidagi xayolning muhim xususiyati?","o":["emotsionalligi","ijtimoiylik","individuallik","biologik"]},{"id":"umumiy_49","s":"umumiy","n":49,"q":"Hissiyot va uni kechirish formalari qanday funksiyani bajaradi?","o":["boshqaruvchi","signal","sintezlovchi","aktiv"]},{"id":"umumiy_50","s":"umumiy","n":50,"q":"Birdan yonishga , portlashga o`xshagan psixologik holat?","o":["affekt","hukm","deffekt","refleks"]},{"id":"umumiy_51","s":"umumiy","n":51,"q":"Keskin vaziyat sababli yuzaga keladigan emotsional holat?","o":["stress","hissiyot","emotsiya","refleks"]},{"id":"umumiy_52","s":"umumiy","n":52,"q":"Odamning hatti-harakatlari va ayrim psixik jarayonlarga ancha vaqt davomida tus beruvchi umumiy emotsional holat?","o":["kayfiyat","emotsiya","psixika","hissiyot"]},{"id":"umumiy_53","s":"umumiy","n":53,"q":"Odamning boshqa kishilarga,jamoaga va ijtimoiy burchlariga bo`lgan munosabatlari nimada ifodalanadi?","o":["axloqiy hislarda","xarakter","temperament","salbiy"]},{"id":"umumiy_54","s":"umumiy","n":54,"q":"Intellektual hislarga dastavval nima kiradi?","o":["ajablanish","hayratlanish","ruhlanish","estetik"]},{"id":"umumiy_55","s":"umumiy","n":55,"q":"Aqliy taraqqiyotning yaqin zonasi kim tomonidan kashf qilingan?","o":["L.S.Vigotskiy","Petrovskiy","Z.Freyd","Elkonin"]},{"id":"umumiy_56","s":"umumiy","n":56,"q":"Insonning yetakchi axloqiy hislaridan biri?","o":["burch hissi","o`rtoqlik","do`stlik","sevgi"]},{"id":"umumiy_57","s":"umumiy","n":57,"q":"O`rtoqlik munosabatlarining eng yuqori cho`qqisi?","o":["muhabbat hissi","do`stlik hissi","o`rtoqlik hissi","vijdon hissi"]},{"id":"umumiy_58","s":"umumiy","n":58,"q":"Do`stlikka eng yaqin bo`lgan muhim axloqiy his?","o":["muhabbat hissi","do`stlik","o`rtoqlik hissi","sevgi"]},{"id":"umumiy_59","s":"umumiy","n":59,"q":"Axloqiy hislar o`zlarining taraqqiyoti uchun doimiy qaysi hisga tayanadi?","o":["estetik","uyalish","o`rtoqlik","sevgi"]},{"id":"umumiy_60","s":"umumiy","n":60,"q":"Qarorga kelishda nimalar paydo bo`ladi?","o":["motivlar kurashi","vazifalar","maqsadlar","ehtiyoj"]},{"id":"umumiy_61","s":"umumiy","n":61,"q":"Mustaqillikning qarama-qarshi tomoni?","o":["tobelik","moyillik","botirlik","jasurlik"]},{"id":"umumiy_62","s":"umumiy","n":62,"q":"Dadillikning qaram-qarshi tomoni?","o":["jur`atsizlik","sabrsizlik","chidamsizlik","botirlik"]},{"id":"umumiy_63","s":"umumiy","n":63,"q":"Atrof-muhit ta`sirida psixika qonuniyatlarining turg`unligi?","o":["dinamik streotip","emotsional ton","psixika","sezgi"]},{"id":"umumiy_64","s":"umumiy","n":64,"q":"Xarakterning ma`lum davrdagi ko`rinadigan xususiyati?","o":["dinamikligi","tipik","fiziologik","shaxsiy"]},{"id":"umumiy_65","s":"umumiy","n":65,"q":"Bir xildagi harakatlarning ko`p martalab takrorlash asosida nimalar hosil bo`ladi?","o":["odatlar","xarakter","ko`nikma","malaka"]},{"id":"umumiy_66","s":"umumiy","n":66,"q":"Qobiliyat asosan qaysi metod yordamida o`rganiladi?","o":["test","suhbat","so`rov","anketa"]},{"id":"umumiy_67","s":"umumiy","n":67,"q":"Nima sababdan o`smir yosh davrida diqqat susayadi?","o":["ehtiyojlar kengayadi","qiziqish yo`qoladi","intilish pasayadi","fikrlaydi"]},{"id":"umumiy_68","s":"umumiy","n":68,"q":"Borliqning umumlashtirilib aks ettirilishi nima?","o":["bilim","malaka","ko`nikma","xayol"]},{"id":"umumiy_69","s":"umumiy","n":69,"q":"Malakalarning avtomatlashishi nima?","o":["ko`nikma","odatlar","malaka","xarakter"]},{"id":"umumiy_70","s":"umumiy","n":70,"q":"Obektiv olamning subektiv aks ettirilishi nima?","o":["psixika","diqqat","sezgi","idrok"]},{"id":"umumiy_71","s":"umumiy","n":71,"q":"Laboratoriya eksperimenti qayerda o`tkaziladi?","o":["laboratoriyada","tabiatda","dalada","ko`chada"]},{"id":"umumiy_72","s":"umumiy","n":72,"q":"Tabiiy eksperiment qanday sharoitda o`tkaziladi?","o":["tabiiy sharoitda","laboratoriyada","dalada","auditoriyada"]},{"id":"umumiy_73","s":"umumiy","n":73,"q":"Maxsus metodikalar yordamida maxsus sharoitlarda o`tkaziladigan metod turi?","o":["eksperiment","kuzatish","anketa","test"]},{"id":"umumiy_74","s":"umumiy","n":74,"q":"Eng oddiy psixik vosita nima?","o":["yozma nutq","til","og`zaki nutq","kino"]},{"id":"umumiy_75","s":"umumiy","n":75,"q":"Shaxsda psixik jarayonlar , holatlar va xususiyatlar rivojlanishi nima?","o":["psixik rivojlanish","o`sish","tarbiyalash","yangilanish"]},{"id":"umumiy_76","s":"umumiy","n":76,"q":"Ijtimoiy-tarixiy munosabatlar majmui nima?","o":["shaxs","individ","inson","odam"]},{"id":"umumiy_77","s":"umumiy","n":77,"q":"Shaxs strukturasida birinchi o`rinni nima egallaydi?","o":["yo`nalish","intilish","qiziqish","ijodiy"]},{"id":"umumiy_78","s":"umumiy","n":78,"q":"Shaxsni faoliyatga nima undaydi?","o":["motiv","ehtiyoj","maqsad","faoliyat"]},{"id":"umumiy_79","s":"umumiy","n":79,"q":"Psixik xususiyatlarga misol?","o":["temperament","iroda","sezgi","idrok"]},{"id":"umumiy_80","s":"umumiy","n":80,"q":"Tafakkur operatsiyalarga misol?","o":["taqqoslash","esda saqlash","unitish","tanish"]},{"id":"umumiy_81","s":"umumiy","n":81,"q":"Ixtiyoriy diqqatning ixtiyorsiz diqqatdan farqi?","o":["maqsad qo`yilishi","vazifa","obekti","predmeti"]},{"id":"umumiy_82","s":"umumiy","n":82,"q":"O`qitish, tarbiya, sotsial muhit shaxs rivojlanishining qaysi faktorlariga kiradi?","o":["sotsial","bilogik","muhit","ta`lim"]},{"id":"umumiy_83","s":"umumiy","n":83,"q":"Individual rivojlanish hamda moddalar almashinishi va qobiliyatlarning\navloddan-avlodga o`tishi nima?","o":["irsiyat","gen","o`qitish","tarbiya"]},{"id":"umumiy_84","s":"umumiy","n":84,"q":"Psixologiya fani qachon mustaqil fan sifatida ajralib chiqdi?","o":["1860 yilda","1200 yilda","1800 yilda","1900 yilda"]},{"id":"umumiy_85","s":"umumiy","n":85,"q":"Ongimizning bir obektiga yo`naltirilishi va to`planishi nima?","o":["diqqat","sezgi","idrok","xayol"]},{"id":"umumiy_86","s":"umumiy","n":86,"q":"Inson hayvondan nimasi bilan farq qiladi?","o":["ongi bilan","fikrlash","faoliyati","maqsadi"]},{"id":"umumiy_87","s":"umumiy","n":87,"q":"Fikrimizning tilda ifodalanishi nima?","o":["nutq","til","sezgi","idrok"]},{"id":"umumiy_88","s":"umumiy","n":88,"q":"Psixika taraqqiyoti nimadan boshlanadi?","o":["seskanuvchanlikdan","sezgidan","idrokdan","diqqatdan"]},{"id":"umumiy_89","s":"umumiy","n":89,"q":"Biotik faktorlarga maxsus harakatlar bilan reaksiya qilish usullari?","o":["tropizm va tansislar","senzitivlik","afaziya","allaneziya"]},{"id":"umumiy_90","s":"umumiy","n":90,"q":"Hayvonlarda ta`sirlanishning yangi turi?","o":["sezuvchanlik","seskanuvchanlik","sezgilar","xayol"]},{"id":"umumiy_91","s":"umumiy","n":91,"q":"Muhitning ma`lum sharoitlarida reaksiya qilishning tug`ma murakkab formasi?","o":["instinct","aql","fikrlash","tasavvur"]},{"id":"umumiy_92","s":"umumiy","n":92,"q":"Hayvonlarda harakatning individual o`zgaruvchan formalari?","o":["ko`nikma","intellektual harakat","malaka","faoliyat"]},{"id":"umumiy_93","s":"umumiy","n":93,"q":"Tobelik qiyofasi qaysi hayvonlarda bo`ladi?","o":["to`da bo`lib yashovchi","yovvoyi","xonaki","yirtqich"]},{"id":"umumiy_94","s":"umumiy","n":94,"q":"Inson ongli ravishda tevarak-atrofga qanday ta`sir qiladi?","o":["o`zgartiradi","rivojlantiradi","yo`qotadi","quradi"]},{"id":"umumiy_95","s":"umumiy","n":95,"q":"Odamda birinchi signallar sistemasi mavjudmi?","o":["ha","yo`q","qisman","rivojlangan"]},{"id":"umumiy_96","s":"umumiy","n":96,"q":"Inson mehnat faoliyatining psixologik xususiyatlarini,mehnatni ilmiy asosda tashkil qilishning psixologik tomonlarini o`rganadigan fan?","o":["ehnat psixologiyasi","pedagogika","geografiya","mehnat"]},{"id":"umumiy_97","s":"umumiy","n":97,"q":"Operator faoliyatini o`rganadigan fan?","o":["injener psixologiya","injeneriya","kibernetika","mehnat psixologiyasi"]},{"id":"umumiy_98","s":"umumiy","n":98,"q":"Bemor xulq-atvorini va vrach faoliyatining psixologik tomonlarini o`rganadigan fan?","o":["meditsina psixologiyasi","neyropsixologiya","psixoatriya","gigeyena"]},{"id":"umumiy_99","s":"umumiy","n":99,"q":"Huquq sistemasini amalga oshirish bilan bog`liq bo`lgan psixologik masalalarni qaysi fan o`rganadi?","o":["yuridik psixologiya","huquqshunoslik","iqtisod","sud psixologiyasi"]},{"id":"umumiy_100","s":"umumiy","n":100,"q":"Sportchilar shaxsi va faoliyatining psixologik tomonlarini qaysi fan o`rganadi?","o":["sport psixologiyasi","jismoniy tarbiya","psixologiya","pedagogika"]},{"id":"umumiy_101","s":"umumiy","n":101,"q":"Savdo-sotiqdagi psixologik masalalarni qaysi fan o`rganadi?","o":["savdo psixologiyasi","iqtisod psixologiyasi","iqtisod","kibernetika"]},{"id":"umumiy_102","s":"umumiy","n":102,"q":"Psixik jarayon tushunchasi nimani anglatadi?","o":["o`zgaruvchanlikni","rivojlanishni","shakllanishni","ko`payishni"]},{"id":"umumiy_103","s":"umumiy","n":103,"q":"Psixik holat tushunchasi nimani anglatadi?","o":["turg`unlikni","barqarorlikni","mustaqillikni","erkinlikni"]},{"id":"umumiy_104","s":"umumiy","n":104,"q":"Psixik xususiyat tushunchasi nimani anglatadi?","o":["barqarorlikni","o`zgarish","o`sish","rivojlanish"]},{"id":"umumiy_105","s":"umumiy","n":105,"q":"Qaysi prinsip obektiv metodning asosini tashkil qiladi?","o":["ong va faoliyat birligi","determinizm","tarixiylik","dialektika"]},{"id":"umumiy_106","s":"umumiy","n":106,"q":"Qarilar psixologiyasini qaysi fan o`rganadi?","o":["keksalar psixologiyasi","bolalar psixologiyasi","pedagogika","gerontologiya"]},{"id":"umumiy_107","s":"umumiy","n":107,"q":"Irsiyat qaysi faktorga kiradi?","o":["biologik","ijtimoiy","jismoniy","tipologik"]},{"id":"umumiy_108","s":"umumiy","n":108,"q":"Psixologiya fani qaysi fan bilan yaqin aloqada?","o":["pedagogika","matematika","kibernetika","falsafa"]},{"id":"umumiy_109","s":"umumiy","n":109,"q":"Idrokning muhim komponentlari nimadan iborat?","o":["motor harakatlari","sensor harakat","intellektual","faoliyat"]},{"id":"umumiy_110","s":"umumiy","n":110,"q":"Payqash harakatlari qanday harakatlar?","o":["silliq","tekis","egri","farqlash"]},{"id":"umumiy_111","s":"umumiy","n":111,"q":"Ko`zning ildam sakrash harakatlari nima deyiladi?","o":["sakkadik","silliq","izlash","sezish"]},{"id":"umumiy_112","s":"umumiy","n":112,"q":"Perseptiv harakatlarning birinchi darajasi?","o":["topish","tenglashtirish","farqlash","qidirish"]},{"id":"umumiy_113","s":"umumiy","n":113,"q":"Perseptiv harakatlarning ikkinchi darajasi?","o":["farqlash","topish","qidirish","tanish"]},{"id":"umumiy_114","s":"umumiy","n":114,"q":"Perseptiv harakatlarning uchinchi darajasi?","o":["tenglashtirish","topish","farqlash","qidirish"]},{"id":"umumiy_115","s":"umumiy","n":115,"q":"Perseptiv harakatlarning to`rtinchi darajasi?","o":["tanish","farqlash","tenglashtirish","qidirish"]},{"id":"umumiy_116","s":"umumiy","n":116,"q":"Ixtiyoriy idrokning muhim shakli?","o":["kuzatish","sezish","sinchkovlik","idrok"]},{"id":"umumiy_117","s":"umumiy","n":117,"q":"Individning o`z ixtiyoriy tajribasini esda olib qolish, saqlashi va esga tushirishi nima deyiladi?","o":["idrok","xotira","diqqat","xayol"]},{"id":"umumiy_118","s":"umumiy","n":118,"q":"Tasavvurlarning esda olib qolinishi qaysi xotira orqali olib boriladi?","o":["obrazli","harakatli","emotsional","so`z mantiq"]},{"id":"umumiy_119","s":"umumiy","n":119,"q":"So`z-mantiqiy xotira mazmunini nima tashkil qiladi?","o":["fikrlarimiz","harakat","xayol","his tuyg`u"]},{"id":"umumiy_120","s":"umumiy","n":120,"q":"Ixtiyoriy xotira ixtiyorsiz xotiradan nimasi bilan farq qiladi?","o":["maqsad","vazifa","motiv","ehtiyoj"]},{"id":"umumiy_121","s":"umumiy","n":121,"q":"Muayyan maqsadsiz biron narsani esda olib qolish qaysi xotira turiga kiradi?","o":["ixtiyorsiz","ixtiyoriy","majburiy","xohlangan"]},{"id":"umumiy_122","s":"umumiy","n":122,"q":"Uzoq muddatli xotira bilan qisqa muddatli xotira o`rtasida biron oraliq bosqich sifatida qaysi xotira turi mavjud?","o":["operativ","qisqa muddati bilan","uzoq muddati bilan","ixtiyoriy"]},{"id":"umumiy_123","s":"umumiy","n":123,"q":"Qaysidir obektni idrok qilishda uni qayta esga tushirish nima?","o":["tanish","eslash","xotirlash","xayol"]},{"id":"umumiy_124","s":"umumiy","n":124,"q":"Odam eslash uchun o`z oldiga qo`yadigan vazifalar orqali esga tushirish turi nima?","o":["ixtiyoriy","ixtiyorsiz","irodaviy","xayoliy"]},{"id":"umumiy_125","s":"umumiy","n":125,"q":"Odam eslashining muvaffaqiyatli bo`lishi nimaga bog`liq?","o":["vazifa mazmuniga","aktivligiga","faoliyatiga","muloqotiga"]},{"id":"umumiy_126","s":"umumiy","n":126,"q":"O`tmishdagi obrazlarimizni zamon va makonda lokallashtirish nima?","o":["xotirlash","xayol","fikrlash","o`ylash"]},{"id":"umumiy_127","s":"umumiy","n":127,"q":"Oldinga qarab harakat qiluvchi tormozlanishnima?","o":["proaktiv","retoraktiv","ko`chish","eslash"]},{"id":"umumiy_128","s":"umumiy","n":128,"q":"Orqaga qarab harakat qiluvchi tormo`zlanish?","o":["retroaktiv","ko`chish","xayoliy","proaktiv"]},{"id":"umumiy_129","s":"umumiy","n":129,"q":"Vaqtincha unutish nima asosida vujudga keladi?","o":["tormo`zlanish","maqsad","motiv","sezish"]},{"id":"umumiy_130","s":"umumiy","n":130,"q":"Unutish nimaga bog`liq bo`ladi?","o":["vaqtga","unutishga","faoliyatga","sharoitga"]},{"id":"umumiy_131","s":"umumiy","n":131,"q":"Unutishning vaqtga bog`liqligini qaysi olim eksperimental o`rgangan?","o":["Ebbingauz","Leontev","Petrovskiy","Platon"]},{"id":"umumiy_132","s":"umumiy","n":132,"q":"Bilish faoliyati nimadan boshlanadi?","o":["sezgidan","idrok","diqqat","xarakter"]},{"id":"umumiy_133","s":"umumiy","n":133,"q":"Psixika taraqqiyoti nimadan boshlanadi?","o":["seskanuvchanlikdan","sezgidan","idrokdan","maqsaddan"]},{"id":"umumiy_134","s":"umumiy","n":134,"q":"Tafakkur asosan qaysi ruhiy jarayon bilan chambarchas bog`liq?","o":["nutq","diqqat","iroda","hissiyot"]},{"id":"umumiy_135","s":"umumiy","n":135,"q":"Voqelikda narsa va hodisalarning umumiy muhim farq qiladigan belgilari qanday fikrda aks ettiriladi?","o":["tushunchada","fikrda","hukmda","xulosada"]},{"id":"umumiy_136","s":"umumiy","n":136,"q":"Xulosa chiqarishning nechta asosiy turi bor?","o":["3","2","1","5"]},{"id":"umumiy_137","s":"umumiy","n":137,"q":"Bir butun narsani analiz qilish natijasida ajratilgan komponentlarini birlashtirish nima?","o":["sintez","analiz","taqqoslash","umumiylashtirish"]},{"id":"umumiy_138","s":"umumiy","n":138,"q":"Insonni faoliyatga nima undaydi?","o":["motiv","ehtiyoj","maqsad","vazifa"]},{"id":"umumiy_139","s":"umumiy","n":139,"q":"Kuzatish metodining qaysi turi ilmiy to`gri natijalar bermaydi?","o":["o`z-o`zini kuzatish","eksperiment","suhbat","test"]},{"id":"umumiy_140","s":"umumiy","n":140,"q":"Bosh miya yarim sharlarida qo`zg`alish va tormo`zlanishning bir nuqtaga to`planishi?","o":["konsentratsiyasi","sintezi","analizi","tasavvur"]},{"id":"umumiy_141","s":"umumiy","n":141,"q":"O`zaro mustahkam birlashgan shartli reflekslar sistemasi nima deb ataladi?","o":["dinamik stereotip","emotsional ton","emotsiya","hissiyot"]},{"id":"umumiy_142","s":"umumiy","n":142,"q":"Tashqi muhitdagi birdaniga ta`sir etib qoladigan qo`zg`atuvchi tufayli yuzaga keladigan tormozlanishnomi?","o":["tashqi yoki shartsiz","ichki","shartli","muhim"]},{"id":"umumiy_143","s":"umumiy","n":143,"q":"Shartli qo`zg`atuvchi bilan mustahkamlanmasligi natijasidagi tormozlanishnomi?","o":["shartli yoki ichki","shartsiz","tashqi","muhim"]},{"id":"umumiy_144","s":"umumiy","n":144,"q":"Test so`zi qanday ma`noni beradi?","o":["sinash","tekshirish","izlash","qidirish"]},{"id":"umumiy_145","s":"umumiy","n":145,"q":"Refleks so`zi qanday manoni beradi?","o":["aks ettirish","sezish","idrok","fikrlash"]},{"id":"umumiy_146","s":"umumiy","n":146,"q":"Psixikani o`rganuvchi fan?","o":["psixologiya","pedagogika","meditsina","anatomiya"]},{"id":"umumiy_147","s":"umumiy","n":147,"q":"Miya ishining asosida nima yotadi?","o":["refleks","sezgi","idrok","diqqat"]},{"id":"umumiy_148","s":"umumiy","n":148,"q":"Axborot qanchalik qonuniyroq bo`lsa, uning elementi qanday bo`ladi?","o":["kam informasiya tashiydi","aktiv","passiv","qiziqish"]},{"id":"umumiy_149","s":"umumiy","n":149,"q":"Murakkab dinamik sistemasini optimal boshqarish haqidagi fan?","o":["kibernetika","Psixologiya","peagogika","anatomiya"]},{"id":"umumiy_150","s":"umumiy","n":150,"q":"Yo`nalgan kam differensiallangan aniq bo`lmagan intilish?","o":["mayl","hirs","berilish","qiziqish"]},{"id":"umumiy_151","s":"umumiy","n":151,"q":"Predmetga intilishning yanada yuksakroq va anglangan formasi?","o":["qiziqish","motiv","kuzatish","diqqat"]},{"id":"umumiy_152","s":"umumiy","n":152,"q":"Qiziqish va moyillik asosida nima shakllanadi?","o":["intilish","diqqat","xarakter","ideal"]},{"id":"umumiy_153","s":"umumiy","n":153,"q":"Ijtimoiy va individual ongda ruhiy hodisalarning aks etishini umumlashtiruvchi tushuncha?","o":["axloq","temperament","xarakter","diqqat"]},{"id":"umumiy_154","s":"umumiy","n":154,"q":"Birgalikda yashayotgan,ishlayotgan yoki o`qiyotgan odamlarning shaxslararo munosabatlari tomonidan belgilanuvchi guruhning mohiyati?","o":["psixologik kayfiyat","xarakter","faoliyat","sezgi"]},{"id":"umumiy_155","s":"umumiy","n":155,"q":"Insonning jamiyat taraqqiyoti maqsadlari bilan birdamligi?","o":["jamoachilik","muloqot","faoliyat","qobiliyat"]},{"id":"umumiy_156","s":"umumiy","n":156,"q":"Insonning muhit bilan aktiv munosabati?","o":["faoliyat","muloqot","diqqat","tafakkur"]},{"id":"umumiy_157","s":"umumiy","n":157,"q":"U yoki bu harakat qilishni bajarishga turtki bo`ladigan psixik hodisalar?","o":["ehtiyoj","faoliyat","motivlar","qiziqish"]},{"id":"umumiy_158","s":"umumiy","n":158,"q":"Insonga ta`sir etib, javob reaksiyasini uyg`otadigan narsa?","o":["stimul","sezgi","idrok","diqqat"]},{"id":"umumiy_159","s":"umumiy","n":159,"q":"Psixikani muskullar harakatida umumlashtirib ifodalovchi jarayon?","o":["psixomotorika","psixodiagnostika","test","dinamika"]},{"id":"umumiy_160","s":"umumiy","n":160,"q":"Odamning diqqatini biror obektda atayin ushlab turish vaqti?","o":["barqarorligi","mustahkamligi","tezligi","hajmi"]},{"id":"umumiy_161","s":"umumiy","n":161,"q":"Bilimlarning bir predmet va hodisalardan boshqasiga ko`chuvchanligi nima?","o":["egiluuvchanligi","bo`linishi","o`tishi","tezligi"]},{"id":"umumiy_162","s":"umumiy","n":162,"q":"Idealistik psixologiya qaysi bir yagona metodni tavsiya etgan?","o":["introspeksiya","test","kuzatish","eksperiment"]},{"id":"umumiy_163","s":"umumiy","n":163,"q":"Genetik metoddan psixologik tadqiqotda foydalanish namunalari kim tomonidan kashf qilingan?","o":["Vigotskiy","Leontev","Petrovskiy","Slavina"]},{"id":"umumiy_164","s":"umumiy","n":164,"q":"Bolalarda nutqning qaysi turi uchraydi?","o":["egosentrik","dialogik","tashqi","monologik"]},{"id":"umumiy_165","s":"umumiy","n":165,"q":"Kuzatish metodining eng asosiy salbiy tomoni?","o":["qaytarilmasligi","ko`chishi","aniqmasligi","notog`riligi"]},{"id":"umumiy_166","s":"umumiy","n":166,"q":"Tadqiqotning birinchi bosqichi?","o":["tayyorgarlik","topish","tanish","farqlash"]},{"id":"umumiy_167","s":"umumiy","n":167,"q":"Tadqiqotning ikkinchi bosqichi?","o":["eksperimental","topish","tushuntirish","farqlash"]},{"id":"umumiy_168","s":"umumiy","n":168,"q":"Tadqiqotning uchinchi bosqichi?","o":["qayta ishlash","tayyorgarlik","tanish","topish"]},{"id":"umumiy_169","s":"umumiy","n":169,"q":"Tadqiqotning to`rtinchi bosqichi?","o":["tushuntirish","farqlash","topish","tayyorgarlik"]},{"id":"umumiy_170","s":"umumiy","n":170,"q":"Odamning insonlik jinsiga mansubligi fakti qanday tushuncha bilan ifodalanadi?","o":["individ","shaxs","odam","inson"]},{"id":"umumiy_171","s":"umumiy","n":171,"q":"Individ sifatida dunyoga kelgan odam keyinchalik nimaga aylanadi?","o":["shaxsga","insonga","guruhga","jamoaga"]},{"id":"umumiy_172","s":"umumiy","n":172,"q":"Shaxsning o`z qarashlari,prinsiplari,dunyo qarashlariga mos ravishda harakat qilishga undovchi anglanilgan ehtiyojlar sistemasi nima?","o":["e`tiqod","imon","ishonch","motiv"]},{"id":"umumiy_173","s":"umumiy","n":173,"q":"Qaysi konsepsiya shaxs rivojlanishida bilogik faktorni asosiy deb hisoblaydi?","o":["biogenetik","sotsiogenetik","freydizm","psixoanaliz"]},{"id":"umumiy_174","s":"umumiy","n":174,"q":"Odamlarning tadqiqotchi tomonidan ma`lum belgilariga asosan ajratib olish yo`li bilan birlashtirgan guruhi nima?","o":["shartli","real","kichik","shartsiz"]},{"id":"umumiy_175","s":"umumiy","n":175,"q":"Real guruhning eng kattasi?","o":["insoniyat","sinflar","jamoa","sinflar"]},{"id":"umumiy_176","s":"umumiy","n":176,"q":"Real guruhning insoniyatdan kichigi qaysi?","o":["sinflar","to`da","katta gruppa","insoniyat"]},{"id":"umumiy_177","s":"umumiy","n":177,"q":"Inson psixikasiga xos ommaviy tusdagi hodisaga misol?","o":["vahima","kollektiv sezgi","kayfiyat","ishonch"]},{"id":"umumiy_178","s":"umumiy","n":178,"q":"Psixologik moslikni tadqiqot qilish apparati?","o":["gomeostat","voltmetr","ampermetr","fotoapparat"]},{"id":"umumiy_179","s":"umumiy","n":179,"q":"Ommaviy tusdagi istagan bir guruhga xos hodisa?","o":["ijtimoiy kayfiyat","xarakter","temperament","faoliyat"]},{"id":"umumiy_180","s":"umumiy","n":180,"q":"Eng ko`p o`rganilgan ommaviy tusdagi hodisa?","o":["jamoa tafakkuri","xarakter","temperament","sezgi"]},{"id":"umumiy_181","s":"umumiy","n":181,"q":"Nerv jarayonlarining induksiyasi qonuni kim tomonidan kashf qilingan?","o":["Pavlov","Leontev","Sechenov","Beruniy"]},{"id":"umumiy_182","s":"umumiy","n":182,"q":"Dominanatlik prinsipi kim tomonidan ilgari surilgan?","o":["Uxtomskiy","Rubinshteyn","Forobiy","Ushinskiy"]},{"id":"umumiy_183","s":"umumiy","n":183,"q":"Ixtiyoriy diqqat ixtiyorsiz diqqatdan qaysi jihatdan farq qiladi?","o":["sifat","maqsad","muloqot","faoliyat"]},{"id":"umumiy_184","s":"umumiy","n":184,"q":"Qaysi konsepsiya shaxs rivojlanishida sotsial faktorlarni asosiy deb qaraydi?","o":["sotsiogenetik","biogenetik","genetik","Freydizm"]},{"id":"umumiy_185","s":"umumiy","n":185,"q":"Organizmga tug`ma ravishda berilgan reflekslar nima deb ataladi?","o":["shartsiz","shartli","tug`ma","tabiiy"]},{"id":"umumiy_186","s":"umumiy","n":186,"q":"Shartli reflekslarning shartsiz reflekslardan asosiy farqi?","o":["shart qo`yilishi","tug`maligi","tabiyligi","mavjudligi"]},{"id":"umumiy_187","s":"umumiy","n":187,"q":"Organizmga ta`sir qilishi mumkin bo`lgan har xil narsalarni I.P.Pavlov qanday atagan?","o":["qo`zg`atuvchi","ta`sirlovchi","stimul","ehtiyoj"]},{"id":"umumiy_188","s":"umumiy","n":188,"q":"Ikkinchi signallar sistemasi kimlarga xos?","o":["insonga","shaxsga","individga","odamga"]},{"id":"umumiy_189","s":"umumiy","n":189,"q":"Tashqi muhitdagi narsalarning so`zlar orqali aks etishi?","o":["nutq","shovqin","musiqa","tovush"]},{"id":"umumiy_190","s":"umumiy","n":190,"q":"Markazga intiluvchi nervlar qanday ataladi?","o":["afferent","efferent","stimul","qochuvchi"]},{"id":"umumiy_191","s":"umumiy","n":191,"q":"Markazdan qochuvchi nervlar qanday ataladi?","o":["efferent","qochuvchi","afferent","aks etuvchi"]},{"id":"umumiy_192","s":"umumiy","n":192,"q":"Tashqi muhitda bo`ladigan turli ta`sirotlarni qabul qiluvchi nerv tolalari qanday ataladi?","o":["reseptor","sezgi","idrok","afferent"]},{"id":"umumiy_193","s":"umumiy","n":193,"q":"Bosh miyadagi tormozlanishning atrofga tarqalishi?","o":["irradasiya","akkomadasiya","appersepsiya","qochish"]},{"id":"umumiy_194","s":"umumiy","n":194,"q":"Predmet va hodisalarning asosiy mohiyatining xotirada mustahkamlaydigan tushuncha?","o":["puxta bilimlar","faoliyat","muloqot","qobiliyat"]},{"id":"umumiy_195","s":"umumiy","n":195,"q":"Bajarishni ehtiyojga aylangan, u bajarilmay qolganda qoniqmaslik va bezovtalik, noxush hissiyotni uyg`otuvchi harakat?","o":["odat","an`ana","muloqot","faoliyat"]},{"id":"umumiy_196","s":"umumiy","n":196,"q":"Odamning xarakter holatiga aylangan ish qoidalari va xatti -harakat normalariga aniq rioya qilishga moyilligi?","o":["intizomlilik","tartib","axloq","odat"]},{"id":"umumiy_197","s":"umumiy","n":197,"q":"Ijod tarzida namoyon bo`luvchi ma`lum faoliyatga taalluqli qobiliyat shakli","o":["talant","qobiliyat","iqtidor","layoqat"]},{"id":"umumiy_198","s":"umumiy","n":198,"q":"Iste`dodning oliy darajasi?","o":["geniallik","talant","qobiliyat","layoqat"]},{"id":"umumiy_199","s":"umumiy","n":199,"q":"Gnostik psixik holatga misol?","o":["hayratlanish","sinchkovlik","qiziqish","muomala"]},{"id":"umumiy_200","s":"umumiy","n":200,"q":"Emotsional psixik holatlarga misol?","o":["shodlik","xafalik","idrok","nutq"]},{"id":"umumiy_201","s":"umumiy","n":201,"q":"Hissiyotlar kimlarga xos?","o":["odamga","hayvonga","qushlarga","hammaga"]},{"id":"umumiy_202","s":"umumiy","n":202,"q":"Fantaziya obrazlarini bo`yovchi hamda ularning realligi va bilish illyuziyasini yaratuvchi hissiyot?","o":["ishonch","imon","e`tiqod","sevgi"]},{"id":"umumiy_203","s":"umumiy","n":203,"q":"Insonning to`siqlarni yengib , o`z faoliyatini ongli boshqarish qobiliyati?","o":["iroda","motiv","diqqat","tafakkur"]},{"id":"umumiy_204","s":"umumiy","n":204,"q":"Borliqdagi predmet va hodisalarning umumiy, biroq muhim xususiyatlarining aks etishi?","o":["tushuncha","hukm","xulosa","tasavvur"]},{"id":"umumiy_205","s":"umumiy","n":205,"q":"Predmet ,hodisa yoki tushunchani fikran qismlarga ajratish va uning ayrim qism, belgi yoki xususiyatlarini ajratib ko`rsatish operatsiyasi?","o":["analiz","sintez","taqqoslash","soddalashtirish"]},{"id":"umumiy_206","s":"umumiy","n":206,"q":"Alohida element, qism, belgilarni fikran yagona tushunchaga birlashtirish operatsiyasi?","o":["sintez","analiz","taqqoslash","umumlashtirish"]},{"id":"umumiy_207","s":"umumiy","n":207,"q":"Predmetlar yoki borliq hodisalari o`rtasidagi o`xshashlik va farqni aniqlash operatsiyasi?","o":["taqqoslash","analiz","sintez","solishtirish"]},{"id":"umumiy_208","s":"umumiy","n":208,"q":"Predmet yoki hodisalar guruhning muhim bo`lmagan belgilaridan fikran chetlashish va faqat muhim xususiyatlarinigina ajratish operatsiyasi?","o":["abstraksiya","konkretlashtirish","analiz","sintez"]},{"id":"umumiy_209","s":"umumiy","n":209,"q":"Umumiyroq bo`lgan tushunchalardan deduksiya bilan bog`liq bo`lgan xususiyroq tushunchalarga fikran o`tish operatsiyasi?","o":["konkretlashtirish","sintez","taqqoslash","umumlashtirish"]},{"id":"umumiy_210","s":"umumiy","n":210,"q":"Shaxsning ma`lum faoliyatida ifodalanadigan qobiliyatlarning yuqori darajasi?","o":["talant","qobiliyat","layoqat","iqtidor"]},{"id":"umumiy_211","s":"umumiy","n":211,"q":"Voqelikdagi narsa va hodisalarning muhim belgi va xususiyatlarini so`z bilan ifodalashdan iborat tafakkur usuli?","o":["tushuncha","hukm","xulosa chiqarish","tasavvur"]},{"id":"umumiy_212","s":"umumiy","n":212,"q":"Odamga ta`sir etuvchi qo`zg`alishlarni idrok etish va uni tahlil qilishni ta`minlaydigan murakkab nerv sistemasi tizimi?","o":["analizator","sezgi","tasavvur","refleks"]},{"id":"umumiy_213","s":"umumiy","n":213,"q":"Organizmning tashqi yoki ichki qo`zg`atuvchilarga nerv tizimi orqali qonuniy ravishda qaytaradigan javob reaksiyasi?","o":["refleks","stimul","reaksiya","sintez"]},{"id":"umumiy_214","s":"umumiy","n":214,"q":"Kuchli qo`zg`ovchilar ta`sirida yuzaga keladigan jiddiylik holati?","o":["stress","iroda","hissiyot","parishonxotirlik"]},{"id":"umumiy_215","s":"umumiy","n":215,"q":"Ichki va tashqi to`siqlarni yengish bilan bog`liq faoliyat bajarishga yordam beradigan ruhiy holat?","o":["iroda","hissiyot","emotsiya","diqqat"]},{"id":"umumiy_216","s":"umumiy","n":216,"q":"Irodaviy nazoratni yo`qotgan holda tez va kuchli paydo bo`lib, shiddat bilan o`tadigan qisqa muddatli emotsional holat?","o":["stress","emotsiya","affekt","hissiyot"]},{"id":"umumiy_217","s":"umumiy","n":217,"q":"Turli harakatlar qaysi turdagi xotira orqali esda olib qolinadi?","o":["harakatli xotira","obrazli","emotsional","qisqa muddatli xotira"]}]};
+
+    // --- Telegram WebApp Integration ---
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    function haptic(type) {
+      if (!tg || !tg.HapticFeedback) return;
+      try {
+        if (type === "ok") tg.HapticFeedback.notificationOccurred("success");
+        else if (type === "err") tg.HapticFeedback.notificationOccurred("error");
+        else tg.HapticFeedback.selectionChanged();
+      } catch (_) {}
+    }
+
+    // --- Storage Keys (100% local on each student's device) ---
+    const KEY_SESSION = "final_exam_active_session_v1";
+    const KEY_HISTORY = "final_exam_history_v1";
+    const KEY_MISTAKES = "final_exam_mistakes_v1";
+    const KEY_SETTINGS = "final_exam_settings_v1";
+
+    const subjectMap = {};
+    EXAM_DATA.subjects.forEach((s) => (subjectMap[s.id] = s));
+    const questionMap = {};
+    EXAM_DATA.questions.forEach((q) => (questionMap[q.id] = q));
+
+    // --- App State ---
+    let settings = loadJSON(KEY_SETTINGS, { mode: "exam", timerMin: 60, theme: "auto" });
+    let activeSession = loadJSON(KEY_SESSION, null);
+    let lastResult = null;
+    let timerInterval = null;
+    let currentView = "home";
+    let reviewFilter = "wrong";
+
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try {
+        if (val === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    // --- Theme ---
+    function applyTheme() {
+      let dark = false;
+      if (settings.theme === "dark") {
+        dark = true;
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else if (settings.theme === "light") {
+        dark = false;
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        // Follow Telegram theme variables automatically if inside Telegram
+        if (tg && tg.colorScheme) {
+          dark = tg.colorScheme === "dark";
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        }
+      }
+      document.getElementById("theme-toggle").textContent = dark ? "☀️" : "🌙";
+    }
+
+    function askConfirm(title, message, onYes) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-msg").textContent = message;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      const cleanup = () => modal.classList.add("hidden");
+      document.getElementById("confirm-no").onclick = cleanup;
+      document.getElementById("confirm-yes").onclick = () => {
+        cleanup();
+        onYes();
+      };
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const currentDark = document.getElementById("theme-toggle").textContent === "☀️";
+      settings.theme = currentDark ? "light" : "dark";
+      saveJSON(KEY_SETTINGS, settings);
+      applyTheme();
+      haptic("tap");
+    });
+
+    // --- Build Balanced 50-Question Exam ---
+    function buildQuestionItem(q) {
+      // Original index 0 is always correct; shuffle option indices cleanly
+      const indices = shuffle(q.o.map((_, i) => i));
+      return {
+        id: q.id,
+        s: q.s,
+        q: q.q,
+        options: indices.map((i) => q.o[i]),
+        correctIndex: indices.indexOf(0),
+        selected: null,
+      };
+    }
+
+    function startFinalExam() {
+      const total = EXAM_DATA.examSize || 50;
+      const subs = EXAM_DATA.subjects;
+      const base = Math.floor(total / subs.length);
+      let rem = total - base * subs.length;
+
+      // Distribute remainder (+1) randomly so every subject has strictly equal average share
+      const shuffledSubs = shuffle(subs);
+      const selected = [];
+      for (const sub of shuffledSubs) {
+        const take = base + (rem > 0 ? 1 : 0);
+        if (rem > 0) rem--;
+        const pool = EXAM_DATA.questions.filter((q) => q.s === sub.id);
+        const picked = shuffle(pool).slice(0, Math.min(take, pool.length));
+        selected.push(...picked);
+      }
+
+      const items = shuffle(selected).map(buildQuestionItem);
+      const timerSec = settings.mode === "exam" && settings.timerMin > 0 ? settings.timerMin * 60 : 0;
+
+      beginSession({
+        title: `Final Exam (${items.length} ta)`,
+        type: "final",
+        mode: settings.mode,
+        items,
+        index: 0,
+        startedAt: Date.now(),
+        timerTotalSec: timerSec,
+        remainingSec: timerSec,
+      });
+    }
+
+    function startSubjectPractice(subjectId, count) {
+      const sub = subjectMap[subjectId];
+      const pool = EXAM_DATA.questions.filter((q) => q.s === subjectId);
+      const take = count === 0 ? pool.length : Math.min(count, pool.length);
+      const items = shuffle(pool).slice(0, take).map(buildQuestionItem);
+
+      beginSession({
+        title: `${sub.short} (${items.length} ta)`,
+        type: "subject",
+        subjectId,
+        count,
+        mode: settings.mode,
+        items,
+        index: 0,
+        startedAt: Date.now(),
+        timerTotalSec: 0,
+        remainingSec: 0,
+      });
+    }
+
+    function startMistakesPractice(customIds) {
+      const ids = customIds || loadJSON(KEY_MISTAKES, []);
+      const pool = ids.map((id) => questionMap[id]).filter(Boolean);
+      if (!pool.length) {
+        showToast("Xato savollar qolmadi!");
+        return;
+      }
+      const items = shuffle(pool).map(buildQuestionItem);
+      beginSession({
+        title: `Xatolar (${items.length} ta)`,
+        type: "mistakes",
+        mode: "practice",
+        items,
+        index: 0,
+        startedAt: Date.now(),
+        timerTotalSec: 0,
+        remainingSec: 0,
+      });
+    }
+
+    function beginSession(session) {
+      activeSession = session;
+      saveJSON(KEY_SESSION, activeSession);
+      haptic("tap");
+      switchView("exam");
+      startTimer();
+      renderQuestion();
+    }
+
+    // --- Timer ---
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      const timerEl = document.getElementById("exam-timer");
+      if (!activeSession || !activeSession.timerTotalSec) {
+        timerEl.textContent = activeSession && activeSession.mode === "practice" ? "💡 Mashq" : "∞ Vaqtsiz";
+        timerEl.classList.remove("low");
+        return;
+      }
+
+      const tick = () => {
+        if (!activeSession) return stopTimer();
+        timerEl.textContent = "⏱ " + formatTime(activeSession.remainingSec);
+        timerEl.classList.toggle("low", activeSession.remainingSec <= 300);
+        if (activeSession.remainingSec <= 0) {
+          stopTimer();
+          showToast("Vaqt tugadi! Natija hisoblanmoqda...");
+          finishExam(true);
+          return;
+        }
+        activeSession.remainingSec -= 1;
+        if (activeSession.remainingSec % 5 === 0) {
+          saveJSON(KEY_SESSION, activeSession);
+        }
+      };
+
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    // --- Navigation & Views ---
+    function switchView(view) {
+      currentView = view;
+      document.getElementById("view-home").classList.toggle("hidden", view !== "home");
+      document.getElementById("view-exam").classList.toggle("hidden", view !== "exam");
+      document.getElementById("view-result").classList.toggle("hidden", view !== "result");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (tg) {
+        try {
+          if (view === "home") {
+            tg.BackButton.hide();
+            tg.disableClosingConfirmation();
+          } else if (view === "exam") {
+            tg.BackButton.show();
+            tg.enableClosingConfirmation();
+          } else {
+            tg.BackButton.show();
+            tg.disableClosingConfirmation();
+          }
+        } catch (_) {}
+      }
+
+      if (view === "home") {
+        stopTimer();
+        renderHome();
+      }
+    }
+
+    if (tg && tg.BackButton) {
+      tg.BackButton.onClick(() => {
+        if (currentView === "exam") {
+          switchView("home");
+        } else if (currentView === "result") {
+          switchView("home");
+        }
+      });
+    }
+
+    // --- Render Home ---
+    function renderHome() {
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user && user.first_name) {
+        document.getElementById("greeting-title").textContent = `Salom, ${user.first_name}!`;
+      }
+
+      const totalQ = EXAM_DATA.questions.length;
+      const subCount = EXAM_DATA.subjects.length;
+      document.getElementById("bank-summary").textContent = `${subCount} ta fan • Jami ${totalQ} ta savol (lokal)`;
+
+      // Quota badge text
+      const examSize = EXAM_DATA.examSize || 50;
+      const base = Math.floor(examSize / subCount);
+      const rem = examSize - base * subCount;
+      const parts = EXAM_DATA.subjects.map((_, i) => base + (i < rem ? 1 : 0));
+      document.getElementById("hero-quota-badge").textContent = `⚖️ Teng ulushda: ${parts.join(" + ")} = ${examSize} ta`;
+
+      // Settings buttons active states
+      document.querySelectorAll("#mode-seg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === settings.mode);
+      });
+      document.querySelectorAll("#timer-seg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.timer) === settings.timerMin);
+      });
+
+      // Resume box
+      const resumeBox = document.getElementById("resume-box");
+      if (activeSession && activeSession.items && activeSession.items.length) {
+        const answered = activeSession.items.filter((x) => x.selected !== null).length;
+        document.getElementById("resume-sub").textContent = `${activeSession.title} • ${answered}/${activeSession.items.length} javob berilgan`;
+        resumeBox.classList.remove("hidden");
+      } else {
+        resumeBox.classList.add("hidden");
+      }
+
+      // Mistakes bank
+      const mistakes = loadJSON(KEY_MISTAKES, []).filter((id) => questionMap[id]);
+      const mistakesCard = document.getElementById("mistakes-card");
+      if (mistakes.length > 0) {
+        document.getElementById("mistakes-count").textContent = `${mistakes.length} ta`;
+        mistakesCard.classList.remove("hidden");
+      } else {
+        mistakesCard.classList.add("hidden");
+      }
+
+      // Subjects list
+      const listEl = document.getElementById("subject-list");
+      listEl.innerHTML = "";
+      EXAM_DATA.subjects.forEach((sub) => {
+        const card = document.createElement("div");
+        card.className = "card subject-card";
+        card.innerHTML = `
+          <div class="subject-top">
+            <div class="subject-left">
+              <span class="subject-dot" style="background:${sub.color}"></span>
+              <span class="subject-name">${escapeHTML(sub.name)}</span>
+            </div>
+            <span class="subject-count">${sub.count} ta savol</span>
+          </div>
+          <div class="subject-btns">
+            <button class="chip-btn" data-sub="${sub.id}" data-cnt="20">20 ta</button>
+            <button class="chip-btn" data-sub="${sub.id}" data-cnt="50">50 ta</button>
+            <button class="chip-btn" data-sub="${sub.id}" data-cnt="0">Barchasi</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      listEl.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          startSubjectPractice(btn.dataset.sub, Number(btn.dataset.cnt));
+        });
+      });
+
+      // History
+      const history = loadJSON(KEY_HISTORY, []);
+      const histSec = document.getElementById("history-section");
+      const histList = document.getElementById("history-list");
+      if (history.length > 0) {
+        histSec.classList.remove("hidden");
+        histList.innerHTML = history
+          .slice(0, 8)
+          .map((h) => {
+            const cls = h.pct >= 71 ? "badge-ok" : h.pct >= 56 ? "badge-warn" : "badge-err";
+            return `
+              <div class="history-item">
+                <div class="history-meta">
+                  <span class="history-title">${escapeHTML(h.title)}</span>
+                  <span class="history-date">${escapeHTML(h.date)} • ${escapeHTML(h.duration)}</span>
+                </div>
+                <span class="badge-pill ${cls}">${h.correct}/${h.total} (${h.pct}%)</span>
+              </div>
+            `;
+          })
+          .join("");
+      } else {
+        histSec.classList.add("hidden");
+      }
+    }
+
+    // --- Render Question ---
+    function renderQuestion() {
+      if (!activeSession) return;
+      const { items, index, mode } = activeSession;
+      const item = items[index];
+      const sub = subjectMap[item.s];
+
+      document.getElementById("exam-counter").textContent = `${index + 1} / ${items.length}`;
+      const pct = ((index + 1) / items.length) * 100;
+      document.getElementById("exam-progress").style.width = `${pct}%`;
+
+      const tag = document.getElementById("exam-subject-tag");
+      tag.textContent = sub ? sub.name : item.s;
+      if (sub) {
+        tag.style.color = sub.color;
+        tag.style.background = hexToSoft(sub.color);
+      }
+
+      document.getElementById("exam-question").textContent = item.q;
+
+      const optWrap = document.getElementById("exam-options");
+      optWrap.innerHTML = "";
+      const isPracticeAnswered = mode === "practice" && item.selected !== null;
+
+      item.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (isPracticeAnswered) {
+          if (i === item.correctIndex) btn.classList.add("correct");
+          else if (i === item.selected) btn.classList.add("wrong");
+        } else if (item.selected === i) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${LETTERS[i] || i + 1}</span>
+          <span class="opt-text">${escapeHTML(optText)}</span>
+        `;
+
+        btn.addEventListener("click", () => selectOption(i));
+        optWrap.appendChild(btn);
+      });
+
+      const answeredCount = items.filter((x) => x.selected !== null).length;
+      document.getElementById("answered-stat").textContent = `Javob berildi: ${answeredCount} / ${items.length}`;
+
+      document.getElementById("btn-prev").disabled = index === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (index === items.length - 1) {
+        nextBtn.textContent = "Yakunlash ✓";
+      } else {
+        nextBtn.textContent = "Keyingi →";
+      }
+    }
+
+    function selectOption(optIndex) {
+      if (!activeSession) return;
+      const item = activeSession.items[activeSession.index];
+      if (activeSession.mode === "practice" && item.selected !== null) return;
+
+      item.selected = optIndex;
+      saveJSON(KEY_SESSION, activeSession);
+
+      if (activeSession.mode === "practice") {
+        const isOk = optIndex === item.correctIndex;
+        haptic(isOk ? "ok" : "err");
+        updateSingleMistake(item.id, isOk);
+      } else {
+        haptic("tap");
+      }
+
+      renderQuestion();
+    }
+
+    function updateSingleMistake(qId, isCorrect) {
+      let mistakes = loadJSON(KEY_MISTAKES, []);
+      if (isCorrect) {
+        mistakes = mistakes.filter((id) => id !== qId);
+      } else if (!mistakes.includes(qId)) {
+        mistakes.push(qId);
+      }
+      saveJSON(KEY_MISTAKES, mistakes);
+    }
+
+    // --- Question Map Modal ---
+    function openMap() {
+      if (!activeSession) return;
+      const { items, index, mode } = activeSession;
+      const answered = items.filter((x) => x.selected !== null).length;
+      document.getElementById("map-summary").textContent = `Javob berilgan: ${answered} / ${items.length} • Qolgan: ${items.length - answered}`;
+
+      const grid = document.getElementById("map-grid");
+      grid.innerHTML = "";
+      items.forEach((it, idx) => {
+        const cell = document.createElement("button");
+        cell.className = "q-cell";
+        if (idx === index) cell.classList.add("current");
+        if (it.selected !== null) {
+          if (mode === "practice") {
+            cell.classList.add(it.selected === it.correctIndex ? "practice-ok" : "practice-err");
+          } else {
+            cell.classList.add("answered");
+          }
+        }
+        cell.textContent = idx + 1;
+        cell.addEventListener("click", () => {
+          activeSession.index = idx;
+          saveJSON(KEY_SESSION, activeSession);
+          closeMap();
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+
+      document.getElementById("map-modal").classList.remove("hidden");
+    }
+
+    function closeMap() {
+      document.getElementById("map-modal").classList.add("hidden");
+    }
+
+    // --- Finish & Compute Results ---
+    function finishExam(force) {
+      if (!activeSession) return;
+      const unanswered = activeSession.items.filter((x) => x.selected === null).length;
+      if (!force && unanswered > 0) {
+        askConfirm(
+          "Imtihonni yakunlash",
+          `Hali ${unanswered} ta savolga javob berilmagan. Baribir yakunlaysizmi?`,
+          () => finishExam(true)
+        );
+        return;
+      }
+
+      stopTimer();
+      closeMap();
+
+      const items = activeSession.items;
+      const total = items.length;
+      let correct = 0;
+      const bySub = {};
+      let mistakes = loadJSON(KEY_MISTAKES, []);
+
+      items.forEach((it) => {
+        if (!bySub[it.s]) bySub[it.s] = { correct: 0, total: 0 };
+        bySub[it.s].total += 1;
+        const isOk = it.selected === it.correctIndex;
+        if (isOk) {
+          correct += 1;
+          bySub[it.s].correct += 1;
+          mistakes = mistakes.filter((id) => id !== it.id);
+        } else {
+          if (!mistakes.includes(it.id)) mistakes.push(it.id);
+        }
+      });
+
+      saveJSON(KEY_MISTAKES, mistakes);
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - activeSession.startedAt) / 1000));
+      const pct = Math.round((correct / total) * 100);
+      const durationStr = formatTime(elapsedSec);
+
+      lastResult = {
+        title: activeSession.title,
+        type: activeSession.type,
+        subjectId: activeSession.subjectId,
+        count: activeSession.count,
+        items,
+        correct,
+        total,
+        pct,
+        bySub,
+        durationStr,
+      };
+
+      // Save to local history
+      const history = loadJSON(KEY_HISTORY, []);
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      history.unshift({
+        title: activeSession.title,
+        correct,
+        total,
+        pct,
+        duration: durationStr,
+        date: dateStr,
+      });
+      saveJSON(KEY_HISTORY, history.slice(0, 20));
+
+      // Clear active session
+      activeSession = null;
+      saveJSON(KEY_SESSION, null);
+
+      haptic(pct >= 56 ? "ok" : "err");
+      reviewFilter = correct === total ? "all" : "wrong";
+      renderResult();
+      switchView("result");
+    }
+
+    function renderResult() {
+      if (!lastResult) return;
+      const { correct, total, pct, bySub, durationStr, items } = lastResult;
+
+      const ring = document.getElementById("res-ring");
+      ring.className = "score-ring " + (pct >= 71 ? "pass" : pct >= 56 ? "mid" : "fail");
+      document.getElementById("res-pct").textContent = `${pct}%`;
+      document.getElementById("res-frac").textContent = `${correct} / ${total}`;
+
+      let gradeText = "Qoniqarsiz (2) — Ko'proq mashq qiling";
+      if (pct >= 86) gradeText = "🏆 A'lo (5) — Imtihonga tayyorsiz!";
+      else if (pct >= 71) gradeText = "👏 Yaxshi (4) — Ajoyib natija!";
+      else if (pct >= 56) gradeText = "👍 Qoniqarli (3) — O'tish balli!";
+      document.getElementById("res-grade").textContent = gradeText;
+      document.getElementById("res-meta").textContent = `${lastResult.title} • Sarflangan vaqt: ${durationStr}`;
+
+      // Subject breakdown
+      const bd = document.getElementById("res-breakdown");
+      bd.innerHTML = "";
+      EXAM_DATA.subjects.forEach((sub) => {
+        const stat = bySub[sub.id];
+        if (!stat) return;
+        const spct = Math.round((stat.correct / stat.total) * 100);
+        const row = document.createElement("div");
+        row.className = "breakdown-row";
+        row.innerHTML = `
+          <div class="breakdown-head">
+            <span>${escapeHTML(sub.name)}</span>
+            <span>${stat.correct}/${stat.total} (${spct}%)</span>
+          </div>
+          <div class="breakdown-bar">
+            <div class="breakdown-fill" style="width:${spct}%;background:${sub.color};"></div>
+          </div>
+        `;
+        bd.appendChild(row);
+      });
+
+      const wrongCount = total - correct;
+      const retryWrongBtn = document.getElementById("btn-retry-wrong");
+      retryWrongBtn.classList.toggle("hidden", wrongCount === 0);
+      retryWrongBtn.textContent = `❌ Faqat xatolarni qayta ishlash (${wrongCount} ta)`;
+
+      // Filter button counts
+      const fBtns = document.querySelectorAll("#review-filter .seg-btn");
+      fBtns[0].textContent = `Xatolar (${wrongCount})`;
+      fBtns[1].textContent = `To'g'ri (${correct})`;
+      fBtns[2].textContent = `Barchasi (${total})`;
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      if (!lastResult) return;
+      document.querySelectorAll("#review-filter .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === reviewFilter);
+      });
+
+      const wrap = document.getElementById("review-list");
+      wrap.innerHTML = "";
+
+      const filtered = lastResult.items
+        .map((it, idx) => ({ ...it, num: idx + 1, isOk: it.selected === it.correctIndex }))
+        .filter((it) => {
+          if (reviewFilter === "wrong") return !it.isOk;
+          if (reviewFilter === "correct") return it.isOk;
+          return true;
+        });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--hint);">Bu bo'limda savol yo'q 🎉</div>`;
+        return;
+      }
+
+      filtered.forEach((it) => {
+        const sub = subjectMap[it.s];
+        const card = document.createElement("div");
+        card.className = "card review-card";
+        let userBlock = "";
+        if (!it.isOk) {
+          if (it.selected === null) {
+            userBlock = `<div class="review-ans skip">⚪ Javob belgilanmagan</div>`;
+          } else {
+            userBlock = `<div class="review-ans err">✕ Sizning javobingiz: ${escapeHTML(it.options[it.selected])}</div>`;
+          }
+        }
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:12px;font-weight:700;color:${sub ? sub.color : "var(--accent)"};">${it.num}-savol • ${escapeHTML(sub ? sub.short : it.s)}</span>
+            <span style="font-size:12px;font-weight:700;color:${it.isOk ? "var(--ok)" : "var(--err)"};">${it.isOk ? "✓ To'g'ri" : "✕ Xato"}</span>
+          </div>
+          <div class="review-q">${escapeHTML(it.q)}</div>
+          ${userBlock}
+          <div class="review-ans ok">✓ To'g'ri javob: ${escapeHTML(it.options[it.correctIndex])}</div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    // --- Helpers ---
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function hexToSoft(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      if (!m) return "var(--soft)";
+      return `rgba(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}, 0.12)`;
+    }
+
+    // --- Event Listeners ---
+    document.getElementById("btn-start-final").addEventListener("click", startFinalExam);
+
+    document.getElementById("btn-resume").addEventListener("click", () => {
+      if (!activeSession) return;
+      switchView("exam");
+      startTimer();
+      renderQuestion();
+    });
+
+    document.getElementById("btn-discard").addEventListener("click", () => {
+      activeSession = null;
+      saveJSON(KEY_SESSION, null);
+      renderHome();
+      showToast("Yakunlanmagan test o'chirildi");
+    });
+
+    document.getElementById("mistakes-card").addEventListener("click", () => startMistakesPractice());
+
+    document.querySelectorAll("#mode-seg .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        settings.mode = btn.dataset.mode;
+        saveJSON(KEY_SETTINGS, settings);
+        renderHome();
+        haptic("tap");
+      });
+    });
+
+    document.querySelectorAll("#timer-seg .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        settings.timerMin = Number(btn.dataset.timer);
+        saveJSON(KEY_SETTINGS, settings);
+        renderHome();
+        haptic("tap");
+      });
+    });
+
+    document.getElementById("btn-clear-history").addEventListener("click", () => {
+      askConfirm("Tarixni tozalash", "Barcha saqlangan natijalar o'chiriladi. Davom etasizmi?", () => {
+        saveJSON(KEY_HISTORY, []);
+        renderHome();
+        showToast("Tarix tozalandi");
+      });
+    });
+
+    // Keyboard shortcuts for Desktop Telegram / browsers
+    document.addEventListener("keydown", (e) => {
+      if (currentView !== "exam" || !activeSession) return;
+      if (!document.getElementById("map-modal").classList.contains("hidden")) return;
+      if (!document.getElementById("confirm-modal").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+      else if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+      else if (/^[1-5]$/.test(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < activeSession.items[activeSession.index].options.length) selectOption(idx);
+      }
+    });
+
+    document.getElementById("btn-exam-back").addEventListener("click", () => {
+      switchView("home");
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (!activeSession || activeSession.index <= 0) return;
+      activeSession.index -= 1;
+      saveJSON(KEY_SESSION, activeSession);
+      renderQuestion();
+      haptic("tap");
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (!activeSession) return;
+      if (activeSession.index >= activeSession.items.length - 1) {
+        finishExam(false);
+      } else {
+        activeSession.index += 1;
+        saveJSON(KEY_SESSION, activeSession);
+        renderQuestion();
+        haptic("tap");
+      }
+    });
+
+    document.getElementById("btn-finish-now").addEventListener("click", () => finishExam(false));
+    document.getElementById("btn-open-map").addEventListener("click", openMap);
+    document.getElementById("btn-close-map").addEventListener("click", closeMap);
+    document.getElementById("btn-map-finish").addEventListener("click", () => finishExam(false));
+    document.getElementById("map-modal").addEventListener("click", (e) => {
+      if (e.target.id === "map-modal") closeMap();
+    });
+
+    document.querySelectorAll("#review-filter .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        reviewFilter = btn.dataset.filter;
+        renderReviewList();
+        haptic("tap");
+      });
+    });
+
+    document.getElementById("btn-go-home").addEventListener("click", () => switchView("home"));
+
+    document.getElementById("btn-retry-new").addEventListener("click", () => {
+      if (!lastResult) return startFinalExam();
+      if (lastResult.type === "subject") startSubjectPractice(lastResult.subjectId, lastResult.count);
+      else if (lastResult.type === "mistakes") startMistakesPractice();
+      else startFinalExam();
+    });
+
+    document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+      if (!lastResult) return;
+      const wrongIds = lastResult.items.filter((it) => it.selected !== it.correctIndex).map((it) => it.id);
+      startMistakesPractice(wrongIds);
+    });
+
+    document.getElementById("btn-share-res").addEventListener("click", async () => {
+      if (!lastResult) return;
+      const lines = [
+        `📊 ${lastResult.title} natijasi`,
+        `✅ Ball: ${lastResult.correct}/${lastResult.total} (${lastResult.pct}%)`,
+        `⏱ Vaqt: ${lastResult.durationStr}`,
+        "",
+      ];
+      EXAM_DATA.subjects.forEach((sub) => {
+        const st = lastResult.bySub[sub.id];
+        if (st) lines.push(`• ${sub.short}: ${st.correct}/${st.total} (${Math.round((st.correct / st.total) * 100)}%)`);
+      });
+      const text = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Natija nusxalandi! Endi Telegramga yuborishingiz mumkin");
+      } catch (_) {
+        prompt("Nusxalab oling:", text);
+      }
+      haptic("ok");
+    });
+
+    // --- Init ---
+    applyTheme();
+    renderHome();
+  </script>
+</body>
+</html>
